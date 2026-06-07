@@ -6,6 +6,8 @@
 
 # @revealjs/react
 
+Estoy usando reveal!
+
 `@revealjs/react` is a thin React wrapper around the [Reveal.js](https://revealjs.com) presentation framework. Describe your slides as React components and let the wrapper handle the rest.
 
 ## Installation
