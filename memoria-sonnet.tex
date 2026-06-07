@@ -1,0 +1,822 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PREÁMBULO ---
+\usepackage[a4paper, top=3.5cm, bottom=3cm, left=2cm, right=2cm, headheight=35pt]{geometry}
+% Fuente sans‑serif incluida en TeX Live
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+% Mejoras tipográficas
+\usepackage{microtype}
+% Idioma español (babel)
+\usepackage[spanish]{babel}
+% Paquetes
+\usepackage[x11names]{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xparse}
+\usepackage{paracol} % Fundamental para el diseño de dos columnas
+\usepackage{ragged2e} % Para la alineación de títulos
+
+% Hipervínculos (hyperref SIEMPRE debe ser el último paquete en cargarse)
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=RoyalBlue4,
+    filecolor=black,
+    urlcolor=RoyalBlue4,
+    citecolor=RoyalBlue4,
+    linktoc=all,
+    pdftitle={Freetter - TFG},
+}
+
+% --- ESTILO ---
+\definecolor{maintext}{RGB}{0, 0, 0}
+\definecolor{notecabecera}{HTML}{F7F4ED}
+\color{maintext}
+\setstretch{1.15}
+\renewcommand{\arraystretch}{1.4} % Mayor espacio entre filas de tablas
+
+% Eliminar numeración de secciones
+\setcounter{secnumdepth}{0}
+
+% Configuración de Paracol
+% (Columna izquierda a 2.6cm, separación 0.6cm, el resto para la derecha)
+\setcolumnwidth{2.6cm, \dimexpr\textwidth-3.2cm\relax}
+\setlength{\columnsep}{0.6cm}
+
+\newif\iffirstsub
+\firstsubtrue
+
+% --- FORMATO DE SECCIONES ---
+\makeatletter
+\let\oldsection\section
+\RenewDocumentCommand{\section}{s o m}{%
+  \par\vspace{4ex}%
+  \noindent\rule{2.6cm}{2pt}\hspace{0.6cm}\rule{\dimexpr\textwidth-3.2cm\relax}{2pt}\par\vspace{2ex}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#3}%
+  \begin{paracol}{2}
+  \sloppy\emergencystretch=3em
+  \firstsubtrue
+    {\RaggedRight\hspace{0pt}\Large\bfseries\MakeUppercase{#3}\par}
+    \switchcolumn
+}
+\makeatother
+
+% Comando para cerrar el bloque de la sección
+\newcommand{\finbloque}{%
+  \end{paracol}\vspace{2ex}%
+}
+
+% --- FORMATO DE SUBTÍTULOS ---
+\makeatletter
+\newcommand{\mysubsection}[1]{%
+  \iffirstsub
+    \firstsubfalse
+  \else
+    \par\vspace{3ex}%
+  \fi
+  \noindent{\Large\bfseries\MakeUppercase{#1}}\par\vspace{1.5ex}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1}%
+}
+\renewcommand{\subsection}[1]{\mysubsection{#1}}
+\makeatother
+
+\newcommand{\notamargen}[1]{%
+  \switchcolumn[0]% Switch to left column
+  \vspace*{\fill}% Push to the bottom of the page
+  \noindent
+  \begingroup
+  \setlength{\fboxsep}{6pt}% Internal padding (margins)
+  \colorbox{notecabecera}{%
+    \begin{minipage}{\dimexpr2.6cm-2\fboxsep\relax}
+      \RaggedRight\footnotesize\sffamily #1%
+    \end{minipage}%
+  }\par
+  \endgroup
+  \switchcolumn[1]% Switch back to right column
+}
+
+% --- ENCABEZADOS Y PIES ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\headrule}{%
+  \color{gray}%
+  \hrule\@height\headrulewidth\@width\headwidth
+  \vskip-\headrulewidth
+}
+\makeatother
+
+\fancyhead[L]{%
+  \small\color{gray}\textbf{CIFP Francesc de Borja Moll} \\
+  \color{gray}\footnotesize Centre integrat de Formació professional
+}
+\fancyhead[R]{%
+  \small\color{gray}\textbf{Proyecto Intermodular} \\
+  \color{gray}\footnotesize freetter.app
+}
+
+\fancyfoot[R]{\small\color{gray} \thepage}
+
+% Ajuste de listas
+\setlist[itemize]{label=--, leftmargin=*}
+
+% --- CORRECCIÓN DEL ENTORNO DE BIBLIOGRAFÍA ---
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {\list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+       \sloppy
+       \clubpenalty4000
+       \@clubpenalty \clubpenalty
+       \widowpenalty4000%
+       \sfcode`\.\@m}
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+       \endlist}
+\makeatother
+
+% --- PERSONALIZACIÓN DEL ÍNDICE ---
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \par\vspace{4ex}%
+  \noindent\rule{2.6cm}{2pt}\hspace{0.6cm}\rule{\dimexpr\textwidth-3.2cm\relax}{2pt}\par\vspace{2ex}%
+  \begin{paracol}{2}
+  \firstsubtrue
+    {\RaggedRight\hspace{0pt}\Large\bfseries\MakeUppercase{Índice}\par}
+    \switchcolumn
+    \begingroup
+      \renewcommand{\@dottedtocline}[5]{%
+        \vskip 1.5ex \noindent
+        {\hspace*{##2}\textbf{##4} \hfill ##5}\par
+      }
+      \renewcommand{\l@section}[2]{\@dottedtocline{1}{0em}{0em}{##1}{##2}}
+      \renewcommand{\l@subsection}[2]{\@dottedtocline{2}{1em}{0em}{##1}{##2}}
+      \@starttoc{toc}%
+    \endgroup
+  \end{paracol}\vspace{2ex}%
+}
+\makeatother
+
+\begin{document}
+
+% --- PORTADA ---
+\begin{titlepage}
+    \vspace*{1cm}
+
+    {\noindent\Huge \textbf{Freetter} \par}
+    \vspace{0.8cm}
+    {\noindent\huge Una plataforma newsletter open source, \\ 100\% gratuita, Carbon tracking integrado \\ y transparencia radical. \par}
+
+    \vspace{4cm}
+
+    {\noindent\LARGE \textbf{CENTRE INTEGRAT DE} \\ \textbf{FORMACIÓ PROFESSIONAL}} \\[0.5cm]
+    {\noindent\Large FRANCESC DE BORJA MOLL} \\[0.5cm]
+    {\noindent\color{gray} cifpfbmoll.eu}
+
+    \vspace{3cm}
+
+    \bgroup
+    \def\arraystretch{1.8}
+    \noindent
+    \begin{tabularx}{\textwidth}{@{} >{\bfseries}p{4.5cm} X @{}}
+        \toprule
+        TIPO DE PROYECTO & Proyecto Intermodular - UT0C \\
+        TITULACIÓN & Técnico Superior en Desarrollo de Aplicaciones Web (FP Intensivo) \\
+        AUTOR & Cristian Andrés Vacacela Procel \\
+        PRA & Miquel Antoni Capellà Arrom \\
+        FECHA DE ENTREGA & 08/06/2026 \\
+        PALABRAS CLAVE & Newsletter; Plataforma colaborativa; AGPLv3; Open Source; Carbon Tracking \\
+        \bottomrule
+    \end{tabularx}
+    \egroup
+
+    \vfill
+\end{titlepage}
+
+\newpage
+\setcounter{page}{2}
+
+% --- RESUMEN ---
+\section{Resumen del Trabajo}
+Freetter es una plataforma web de newsletters de código abierto, orientada a la sostenibilidad, la colaboración y la transparencia económica. La memoria integra tres dimensiones complementarias: una visión ética y social crítica con el modelo de plataformas cerradas y extractivas dominantes, un esqueleto estructural y narrativo que organiza el proyecto como un MVP realista desarrollado bajo recursos limitados, y un análisis técnico exhaustivo que justifica cada decisión arquitectónica, tecnológica y de despliegue.
+
+El resultado es un proyecto que incorpora competencias avanzadas en arquitectura web, DevOps, seguridad, optimización de rendimiento y diseño centrado en la persona, sin renunciar a una fuerte impronta de responsabilidad social y ambiental. La plataforma cuenta con un backend MVP completamente funcional y validado con \textbf{244 tests} y \textbf{538 aserciones}, distribuidos en seis módulos de Bounded Context, así como una capa frontend React operativa que incluye Landing, flujo de autenticación por magic link y vistas autenticadas navegables desplegadas en producción.
+\finbloque
+\newpage
+
+% --- ABSTRACT ---
+\section{Abstract}
+El presente documento desarrolla y justifica el diseño y la implementación de Freetter, una plataforma web open source de newsletters enfocada en la sostenibilidad, la colaboración y la transparencia económica y operativa.
+
+Freetter propone una solución 100\% código abierto, con una marcada vocación comunitaria y sostenible, que facilita la creación, edición, publicación y gestión de boletines, sin aplicar comisiones sobre las donaciones que los creadores puedan recibir directamente. El proyecto se desarrolla bajo la licencia AGPLv3 para garantizar que el código permanezca libre y comunitario, evitando la privatización futura del proyecto. Freetter pretende además crear una comunidad de redactores, hibridando la funcionalidad de newsletter con un módulo social completo.
+
+Arquitectónicamente, el proyecto se desarrolla como un Producto Mínimo Viable (MVP) funcional sobre un monolito modular implementado en Laravel 12, utilizando Inertia.js v3 y React 19 en el frontend. Esta elección estratégica evita la complejidad de mantener una API REST separada, reduciendo la superficie de ataque y optimizando la eficiencia de desarrollo. La capa de persistencia utiliza PostgreSQL 17, seleccionada por su robustez y soporte de tipos avanzados como JSONB para el contenido estructurado generado por el editor de contenido enriquecido TipTap, mientras que Redis se emplea en producción para la gestión eficiente de colas de trabajo y el caching, decisión que resulta indispensable para operar dentro de las restricciones de un servidor con 2GB de RAM. Como pilar ético y ambiental, el proyecto integrará mecanismos de Carbon tracking estimados para visibilizar la huella de carbono asociada a la actividad editorial.
+\finbloque
+\newpage
+
+% --- ÍNDICE ---
+\tableofcontents
+\newpage
+
+% --- BLOQUE 1 ---
+\section{1. Definición y Contextualización}
+
+\subsection{1.1. Introducción}
+En la última década, el formato de newsletter ha experimentado una revalorización significativa, pasando de ser una herramienta complementaria a un canal de comunicación digital fundamental. Este fenómeno, a menudo denominado la ``vuelta al email'', ha permitido a creadores, periodistas independientes y organizaciones construir audiencias propias y estables, disminuyendo la dependencia de los algoritmos volátiles y los cambios de política de las plataformas sociales. Sin embargo, el auge de las newsletters ha consolidado plataformas especializadas (SaaS) que, si bien ofrecen soluciones convenientes, imponen barreras significativas: comisiones recurrentes sobre los ingresos, funcionalidades restringidas a modelos premium, poca transparencia en el uso de los datos y una ausencia total de reflexión sobre el impacto ambiental inherente al envío masivo de correos electrónicos.
+
+Freetter surge en este panorama como una iniciativa crítica y propositiva, buscando subvertir el modelo de plataformas cerradas y extractivas. El proyecto aborda carencias fundamentales identificadas en el ecosistema: la falta de herramientas de colaboración avanzada para pequeños equipos, la opacidad ambiental y la restricción sobre la propiedad del código fuente y de los datos de los suscriptores. Frente a ello, se plantea una plataforma basada en principios de código abierto, sostenibilidad y gobernanza comunitaria, construyendo un MVP que sea viable de desplegar y mantener con recursos económicos y computacionales muy limitados. Desde el punto de vista formativo, el desarrollo de Freetter permite aplicar de forma integrada las competencias esenciales del ciclo de Desarrollo de Aplicaciones Web, abordando el diseño de arquitecturas web modernas, seguridad, DevOps y evaluación del rendimiento y la escalabilidad bajo restricciones reales.
+
+\subsection{1.2. Objetivos del Proyecto}
+\notamargen{\textbf{SaaS}: Software as a Service. Modelo de distribución en el que el software es accesible a través de internet como servicio, sin instalación local. \par\vspace{0.8ex} \textbf{MVP}: Minimum Viable Product. Versión mínima funcional de un producto que permite validar hipótesis con el menor esfuerzo posible.}
+El objetivo general del proyecto es desarrollar un MVP funcional de una plataforma de newsletters open source, colaborativa y sostenible, que habilite a cualquier creador, colectivo social u organización a gestionar y distribuir boletines de forma gratuita, con donaciones directas opcionales y la inclusión de un cálculo estimado de la huella ambiental de los envíos.
+
+A nivel de funcionalidad específica, el proyecto se enfoca en la implementación de un panel de control accesible que permita la gestión completa de las newsletters, incluyendo su creación, edición y publicación. Esto se logra mediante la integración de un editor de contenido enriquecido \textbf{headless} basado en TipTap (\texttt{@tiptap/react}), cuya filosofía agnóstica de la interfaz de usuario permite integrarlo de manera nativa con los componentes Radix UI y Tailwind v4 que conforman el sistema de diseño de la plataforma.
+
+Para soportar la creación de contenido colectiva, se implementa un sistema de cinco roles (Owner, Admin, Editor, Writer y Viewer) para la colaboración dentro de un workspace. La gestión de suscriptores soporta tanto altas manuales como la robusta importación de ficheros CSV, incluyendo la prevención de duplicados. Un requisito funcional crítico es el envío de newsletters a través de colas de trabajo asíncronas, lo cual resulta indispensable para evitar el bloqueo de la interfaz durante el procesamiento de envíos masivos. El módulo social de Community extiende la plataforma con ocho tipos de interacción: comentarios, likes, follows, reposts, bookmarks, silenciamientos, bloqueos y reportes.
+
+En el plano técnico y arquitectónico, los objetivos se centran en el diseño de una arquitectura monolítica modular basada en Laravel 12, estructurada por dominios funcionales (bounded contexts) mediante el paquete \texttt{internachi/modular}. Se busca la integración fluida de React 19 mediante Inertia.js v3, consiguiendo una experiencia SPA eficiente sin exponer una API REST separada. La optimización de rendimiento es vital, dada la restricción de un Droplet de 1 vCPU y 2GB de RAM, lo que requiere un ajuste fino en la configuración de PHP 8.4-FPM, PostgreSQL 17 y Redis 7.
+\finbloque
+
+\section{2. Justificación}
+
+\subsection{2.1. Justificación Académica}
+Desde una perspectiva académica, Freetter ofrece un marco integral para la aplicación y demostración práctica de las competencias clave del título de DAW. Se enfrenta el desafío de diseñar una arquitectura web moderna, articulando la separación de responsabilidades entre los dominios (bounded contexts), los controladores, las colas de trabajo y los componentes de interfaz. El proyecto exige la utilización avanzada de un framework backend maduro (Laravel 12) que integra ORM, middleware, políticas de autorización y herramientas de testing.
+
+Se adopta un patrón de diseño avanzado al utilizar Inertia.js para crear una SPA sin la sobrecarga de una API REST separada, unificando la lógica de ruteo y datos para una experiencia fluida. La gestión de la base de datos relacional (PostgreSQL 17) incluye el manejo de tipos JSONB para el contenido estructurado generado por TipTap y el diseño de índices para asegurar el rendimiento. La implementación de prácticas de seguridad web, la mitigación de ataques comunes y la integración de prácticas DevOps reales confieren al proyecto un carácter transversal, ideal para evaluar la madurez técnica y la capacidad de tomar decisiones bajo restricciones reales.
+
+\subsection{2.2. Justificación Técnica}
+\notamargen{\textbf{DDA}: Diseño Dirigido por el Dominio (Domain-Driven Design). Enfoque de arquitectura de software que organiza el código alrededor de los conceptos del negocio. \par\vspace{0.8ex} \textbf{Bounded Context}: Límite explícito dentro del cual un modelo de dominio es válido y coherente. Concepto central del DDA.}
+La selección del stack tecnológico y la arquitectura de Freetter se basa en una evaluación de alternativas que prioriza la eficiencia y la simplicidad operativa frente a las condiciones del proyecto.
+
+Se opta por una arquitectura de monolito modular (DDA). Esta decisión permite la encapsulación lógica por dominios dentro de un único despliegue, evitando la sobrecarga de coordinación y observabilidad distribuida que supondría una arquitectura de microservicios. En concreto, mantener un único proceso de despliegue fue determinante dado el hardware disponible: un Droplet de 2GB de RAM y 1 vCPU no puede albergar la infraestructura mínima de múltiples microservicios con sus respectivos sidecar containers, load balancers internos y bases de datos independientes. La integración de Inertia.js v3 es fundamental ya que actúa como capa de enlace entre el backend y el frontend, eliminando la necesidad de mantener un contrato de API REST separado, lo cual simultáneamente reduce la superficie de ataque y los puntos de fallo.
+
+PostgreSQL 17 se selecciona por su robustez, su soporte para relaciones complejas y la funcionalidad JSONB, óptima para almacenar el contenido de árbol de documento que genera TipTap. El uso de Redis como backend de colas en producción y caché simplifica la infraestructura al evitar la introducción de sistemas de colas adicionales como RabbitMQ. La delegación del envío de emails a un proveedor externo (Resend) garantiza una entregabilidad profesional con gestión de rate limiting y reintentos.
+
+\subsection{2.3. Justificación Social y Ética}
+Freetter se concibe explícitamente como una alternativa ética a las plataformas comerciales. La accesibilidad económica se garantiza al ofrecer un modelo sin comisiones ni funcionalidades bloqueadas, lo que permite que colectivos con recursos limitados (proyectos comunitarios, ONG, activistas) accedan a herramientas profesionales de comunicación sin coste obligatorio.
+
+La libertad de código y gobernanza se asegura mediante la licencia AGPLv3, que garantiza que el código de cualquier instancia SaaS derivada deba ser compartido, previniendo la privatización futura del proyecto y fomentando una gobernanza comunitaria transparente. En cuanto a la privacidad y protección de datos, el diseño se alinea con el cumplimiento del GDPR desde el inicio, respetando el derecho al olvido, evitando la monetización de datos de suscriptores y estableciendo políticas claras. El factor de sostenibilidad ambiental se integra en el núcleo del producto a través del cálculo estimado de carbon tracking por envío, que visibiliza la huella de carbono asociada a la actividad editorial.
+\finbloque
+\newpage
+
+\section{3. Metodología}
+El desarrollo de Freetter se ha llevado a cabo siguiendo una metodología Agile adaptada al contexto de un proyecto individual, enfocándose en un desarrollo incremental y basado en sprints de duración acotada. La estrategia fundamental fue priorizar la construcción de un Producto Mínimo Viable (MVP) completo y estable antes de añadir funcionalidades de versiones superiores.
+
+La gestión del backlog funcional se estructura en niveles definidos (MVP, V1, V2), lo cual permite distinguir claramente las funcionalidades que forman parte del TFG de aquellas reservadas para la evolución futura. El control de versiones se sustenta en un flujo Git disciplinado, con ramas \texttt{main} para código estable, \texttt{develop} para integración y \texttt{feature/*} para el desarrollo de funcionalidades específicas, asegurando la calidad mediante pull requests.
+
+La validación continua de la calidad se realiza mediante tests unitarios para la lógica de negocio sensible y tests de características (feature tests) para cubrir los flujos más críticos de usuario. Esta organización facilitará la automatización de la Integración Continua (CI) a través de GitHub Actions en iteraciones futuras.
+
+\subsection{3.1. Análisis de Competencia}
+El análisis de la competencia se establece mediante la comparación y posicionamiento de Freetter frente a cuatro referentes clave: LetterBucket, Substack, Ghost y listmonk.
+
+\textbf{LetterBucket} (SaaS comercial) destaca por su facilidad de uso y la experiencia pulida en la migración de listas. Freetter asume de este competidor la importancia de un onboarding claro y la necesidad de un importador CSV robusto con mensajes de validación precisos. No obstante, el modelo propietario y comercial de LetterBucket contrasta con la filosofía open source y sin comisiones de Freetter.
+
+\textbf{Substack} (plataforma dominante propietaria) se ha consolidado por integrar publicación y pagos recurrentes, aunque exige una comisión elevada (10\% sobre ingresos). La principal lección extraída es la de priorizar una experiencia de autor extremadamente simple y fluida, reduciendo al máximo los pasos entre la redacción y el envío efectivo de una newsletter.
+
+\textbf{Ghost} (CMS open source con newsletters) demuestra que es viable construir proyectos OSS sostenibles y autoalojados. Freetter se inspira en su modelo y extrae la necesidad técnica de un pipeline de conversión eficiente del contenido estructurado a HTML de email seguro.
+
+\textbf{Listmonk} (gestor de mailing autoalojado) es un referente de escalabilidad para grandes volúmenes de envíos. Subraya la complejidad de gestionar directamente la entregabilidad y el rate limiting. En consecuencia, Freetter opta por delegar el envío a un proveedor externo (Resend) en el MVP, concentrando los recursos del servidor en la lógica de negocio principal.
+
+Freetter sintetiza las lecciones de usabilidad de Substack y la viabilidad del código abierto de Ghost, adaptando la solución a un stack relevante y eficiente, posicionándose como una plataforma ética, sin comisiones y enfocada en la sostenibilidad digital.
+\finbloque
+
+% --- BLOQUE 2 ---
+\section{4. Definición Técnica}
+
+\subsection{4.1. Requisitos del Sistema}
+La definición del sistema se articula a través de un conjunto de requisitos funcionales, que especifican el comportamiento esperado de Freetter, y requisitos no funcionales, que determinan las características de calidad, rendimiento y seguridad bajo las restricciones del entorno.
+
+A nivel funcional, el MVP debe proporcionar un CRUD completo para la gestión de newsletters, incluyendo la edición mediante un editor de contenido enriquecido headless (TipTap). Se exige un sistema de autenticación sin contraseñas a través de magic links, por motivos de seguridad y para reducir las barreras de entrada al usuario. La gestión de suscriptores debe soportar tanto altas manuales como la importación de ficheros CSV, con la complejidad de validar datos y detectar duplicados. El envío de contenido debe realizarse indefectiblemente a través de colas de trabajo asíncronas para asegurar la estabilidad del sistema durante el procesamiento masivo.
+
+En el ámbito no funcional, la limitación impuesta por el hosting (un Droplet de 1 vCPU y 2GB de RAM) introduce restricciones críticas:
+\begin{itemize}
+  \item Se requiere que el sistema soporte un número razonable de decenas de usuarios concurrentes, manteniendo un tiempo de respuesta p95 del backend inferior a 500ms.
+  \item La experiencia de usuario debe cumplir objetivos de Core Web Vitals: LCP inferior a 2,5 segundos, CLS por debajo de 0,1 e INP inferior a 200ms.
+  \item La arquitectura debe ser modular para permitir el crecimiento incremental sin reescritura, e incorporar seguridad y protección de datos (GDPR compliance).
+\end{itemize}
+
+\subsection{4.2. Arquitectura del Sistema: Monolito Modular}
+\notamargen{\textbf{EDA}: Event-Driven Architecture. Patrón arquitectónico en el que los componentes se comunican mediante eventos asíncronos, reduciendo el acoplamiento directo entre módulos. \par\vspace{0.8ex} \textbf{Saga}: Patrón para gestionar transacciones distribuidas en microservicios mediante compensaciones parciales.}
+La arquitectura de Freetter se define como un \textbf{monolito modular} articulado mediante el paquete \texttt{internachi/modular} (v2.3). Esta elección evita la sobrecarga operacional y de coordinación asociada a arquitecturas distribuidas como microservicios. La decisión arquitectónica de adoptar este patrón no fue una concesión, sino una elección deliberada y justificada ante las condiciones reales del proyecto.
+
+La justificación de esta decisión se asienta en dos pilares. En primer lugar, la restricción de hardware: un Droplet de 2GB de RAM no puede albergar con garantías la infraestructura mínima de una arquitectura de microservicios (múltiples runtimes, service discovery, API gateway, bases de datos independientes). En segundo lugar, la coherencia de datos: al operar sobre una única base de datos PostgreSQL 17 compartida, la comunicación inter-módulo que en microservicios requeriría llamadas de red costosas y mecanismos de compensación de transacciones distribuidas (sagas) se resuelve en Freetter mediante eventos de dominio en memoria, con latencia cercana a cero.
+
+El sistema se estructura internamente orientado a dominios funcionales, priorizando la cohesión lógica sobre una separación estricta por capas técnicas. Cada bounded context reside en su propio directorio bajo \texttt{app-modules/} con su propia carpeta de \texttt{tests/}, \texttt{routes/web.php}, migraciones y modelos Eloquent. Esta encapsulación impide el acoplamiento entre módulos a nivel de código: ningún módulo importa directamente las clases de otro; la comunicación se realiza exclusivamente a través de eventos de dominio registrados en el \texttt{EventServiceProvider} centralizado.
+
+Los seis bounded contexts o dominios clave son:
+\begin{itemize}
+  \item \textbf{Identity}: guardián de todo el acceso. Gestiona el ciclo de vida de usuarios, la organización en Workspaces, las membresías con el modelo de cinco roles (Owner, Admin, Editor, Writer, Viewer) y la autenticación sin contraseñas mediante magic links.
+  \item \textbf{Publishing}: motor creativo. Gestiona el estado, el versionado y la taxonomía (Tags) de las newsletters. Almacena el contenido estructurado de TipTap en campos JSONB de PostgreSQL 17.
+  \item \textbf{Audience}: audiencia y captación. Maneja las suscripciones y la lógica de ingestión masiva de suscriptores mediante trabajos asíncronos en cola para la importación de CSVs.
+  \item \textbf{Community}: el módulo social. Contiene ocho modelos de interacción real, formando un sub-ecosistema de red social (Comments, Likes, Follows, Reposts, Bookmarks, Mutes, Blocks, Reports).
+  \item \textbf{Delivery}: la pasarela de envíos. Empaqueta el Post en una DeliveryCampaign, dialoga con el SDK de Resend, gestiona el envío en lotes y expone webhooks para capturar bounces y quejas.
+  \item \textbf{Activity}: el vigilante del sistema. Escucha todos los eventos de dominio y produce una bitácora inmutable (\texttt{activity\_logs}) útil para auditoría legal (GDPR) y notificaciones al creador.
+\end{itemize}
+
+La integración entre dominios se resuelve mediante eventos de dominio y listeners, sin acoplamiento directo entre módulos. Este patrón de Event-Driven Architecture (EDA) interna garantiza que si en el futuro se decide sustituir Resend por otro proveedor de email, únicamente se modifica el módulo \texttt{Delivery}, sin afectar la lógica core de \texttt{Publishing} ni de \texttt{Audience}.
+
+\subsection{4.3. Flujos Arquitectónicos Críticos}
+
+\textbf{Flujo de Autenticación (Magic Link Security):}
+
+La clase \texttt{MagicLinkAuthController} define un proceso de autenticación endurecido que va mucho más allá de un simple envío de correo:
+\begin{enumerate}
+  \item El sistema registra el intento en \texttt{identity\_magic\_link\_requests}, verificando IP y Email. Tras seis intentos en un minuto, devuelve HTTP 429 (Rate Limiting persistente en base de datos, independiente del driver global de caché).
+  \item Se genera un UUID pero se almacena únicamente su hash (\texttt{sha256}) en la tabla \texttt{identity\_magic\_link\_tokens}, previniendo filtraciones útiles en caso de compromiso de la base de datos.
+  \item Al clic en el enlace, el sistema valida que el token no esté consumido (\texttt{consumed\_at === null}) y no haya expirado. Consume el token, verifica el email e inicia la sesión con \texttt{Auth::login}.
+  \item Un segundo intento de consumo del mismo enlace devuelve inmediatamente HTTP 403.
+\end{enumerate}
+
+La justificación de eliminar contraseñas es doble: por un lado, reduce la fricción de onboarding (clave para la adopción por parte de colectivos no técnicos), y por otro, exige una implementación de máxima seguridad. El hash sha256 y el rate limiting estricto protegen contra la enumeración de cuentas y ataques de fuerza bruta sobre los enlaces.
+
+\textbf{Flujo de Eventos Inter-Módulos (Envío de Newsletter):}
+
+El flujo de publicación y envío de una newsletter demuestra la arquitectura event-driven en la práctica:
+\begin{enumerate}
+  \item El módulo \textbf{Publishing} lanza el evento \texttt{PostPublished}.
+  \item El módulo \textbf{Delivery} escucha este evento, crea la \texttt{DeliveryCampaign} y despacha el Job \texttt{CampaignSendingStarted} a la cola de Redis.
+  \item Resend recibe los emails y responde asíncronamente con un Webhook si se produce un fallo de entrega.
+  \item El Webhook de fallo dispara el evento \texttt{BounceCaptured} en \texttt{Delivery}.
+  \item El módulo \textbf{Audience} escucha \texttt{BounceCaptured} y muta el estado del suscriptor a \texttt{SubscriberBounced}.
+  \item Simultáneamente, el módulo \textbf{Activity} registra cada paso del proceso como log inmutable en \texttt{activity\_logs}.
+\end{enumerate}
+
+\subsection{4.4. Information Architecture}
+La Information Architecture (IA) de Freetter organiza la experiencia de usuario y la navegación, distinguiendo claramente entre la zona pública y la zona autenticada. En total, la plataforma gestiona \textbf{58 rutas HTTP activas}, encapsuladas por dominio en cada \texttt{app-modules/*/routes/web.php} y rutas globales en \texttt{routes/web.php}.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} >{\bfseries}l l X @{}}
+        \toprule
+        Zona & Ruta & Descripción \\
+        \midrule
+        Pública & \texttt{/} & Landing Page con hero visual y CTA de acceso \\
+        Pública & \texttt{/login}, \texttt{/register} & Solicitud de Magic Link (autenticación sin contraseña) \\
+        Pública & \texttt{/explorer} & Explorer con filtros básicos para descubrir newsletters \\
+        Pública & \texttt{/n/\{slug\}} & Vista pública individual de una newsletter \\
+        Privada & \texttt{/home}, \texttt{/dashboard} & Panel de control con resumen de actividad del workspace \\
+        Privada & \texttt{/newsletters} & Listado y gestión de newsletters (borrador / publicado) \\
+        Privada & \texttt{/newsletters/create} & Editor TipTap para crear una newsletter nueva \\
+        Privada & \texttt{/newsletters/\{id\}/edit} & Editor TipTap para editar una newsletter existente \\
+        Privada & \texttt{/newsletters/\{id\}/preview} & Previsualización con Carbon Tracking estimado \\
+        Privada & \texttt{/subscribers} & Gestión de suscriptores del workspace \\
+        Privada & \texttt{/subscribers/import} & Importación masiva de suscriptores vía CSV \\
+        Privada & \texttt{/settings} & Ajustes de Workspace y gestión del equipo (roles) \\
+        Webhook & \texttt{/delivery/webhooks/bounces} & Endpoint para rebotes de email desde Resend \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{4.5. Modelo de Datos: 34 Tablas}
+\notamargen{\textbf{JSONB}: Tipo de dato de PostgreSQL que almacena JSON en formato binario indexable, permitiendo consultas eficientes sobre estructuras semi-estructuradas. \par\vspace{0.8ex} \textbf{Soft delete}: Técnica que marca registros como eliminados sin borrarlos físicamente, preservando la trazabilidad para auditorías GDPR.}
+El Modelo de Datos se fundamenta en PostgreSQL 17, seleccionado por su robusto soporte para campos JSONB (cruciales para almacenar el contenido estructurado de TipTap en \texttt{publishing\_posts}) y su excelente rendimiento en cargas de trabajo de lecturas y escrituras concurrentes. La arquitectura de datos refleja físicamente el diseño de Bounded Contexts, contando con \textbf{34 tablas reales} agrupadas por dominio:
+
+\textbf{Core / Framework (7 tablas):}
+\texttt{agent\_conversations}, \texttt{agent\_conversation\_messages}, \texttt{sessions}, \texttt{cache}, \texttt{cache\_locks}, \texttt{jobs}, \texttt{failed\_jobs}.
+
+\textbf{Identity (6 tablas):}
+\texttt{identity\_users}, \texttt{identity\_workspaces}, \texttt{identity\_memberships}, \texttt{identity\_invitations}, \texttt{identity\_magic\_link\_requests}, \texttt{identity\_magic\_link\_tokens}.
+
+La tabla \texttt{identity\_memberships} es el núcleo del sistema de colaboración: almacena la relación entre usuario y workspace junto con el atributo \texttt{role}, que puede ser \texttt{owner}, \texttt{admin}, \texttt{editor}, \texttt{writer} o \texttt{viewer}. Esta granularidad de cinco roles permite una gobernanza precisa de quién puede publicar, quién puede editar y quién solo puede leer el contenido del workspace.
+
+\textbf{Publishing (6 tablas):}
+\texttt{publishing\_posts}, \texttt{publishing\_post\_versions}, \texttt{publishing\_media}, \texttt{publishing\_post\_media}, \texttt{publishing\_post\_tag}, \texttt{publishing\_tags}.
+
+El campo \texttt{content} de \texttt{publishing\_posts} almacena el árbol de documento de TipTap en formato JSONB, lo que permite consultas estructuradas sobre el contenido y una evolución flexible del esquema sin necesidad de migraciones disruptivas.
+
+\textbf{Audience (2 tablas):}
+\texttt{audience\_subscribers}, \texttt{audience\_import\_jobs}. La tabla \texttt{audience\_subscribers} aplica una restricción de unicidad compuesta sobre \texttt{workspace\_id} y \texttt{email}, garantizando la integridad de la lista de destinatarios. Incorpora soft deletes para preservar la trazabilidad de las bajas, un requisito de cumplimiento GDPR.
+
+\textbf{Community (8 tablas):}
+\texttt{community\_comments}, \texttt{community\_likes}, \texttt{community\_followers}, \texttt{community\_bookmarks}, \texttt{community\_reposts}, \texttt{community\_muted\_users}, \texttt{community\_blocked\_users}, \texttt{community\_post\_reports}. Cada tabla aplica restricciones de unicidad por constraints de base de datos para prevenir duplicados de interacción.
+
+\textbf{Delivery (2 tablas):}
+\texttt{delivery\_campaigns}, \texttt{delivery\_bounces}.
+
+\textbf{Activity (3 tablas):}
+\texttt{activity\_logs}, \texttt{activity\_streams}, \texttt{activity\_alerts}. La tabla \texttt{activity\_logs} actúa como bitácora inmutable de todos los eventos de dominio del sistema, soportando tanto la auditoría legal como la exposición de notificaciones al creador.
+
+\subsection{4.6. Stack Tecnológico}
+La selección del stack para Freetter es una decisión arquitectónica estratégica que equilibra la madurez tecnológica con la necesidad de eficiencia extrema para operar en un servidor de 2GB de RAM.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} >{\bfseries}l X X @{}}
+        \toprule
+        Componente & Tecnología & Justificación y Función \\
+        \midrule
+        Backend & Laravel 12 & Ecosistema maduro y alineado con la formación DAW. Proporciona colas nativas (Queue), ORM Eloquent y runner de tests (PHPUnit). \\
+        Frontend & React 19 + Inertia.js v3 & Experiencia SPA moderna sin API REST separada. Inertia v3 inyecta Props desde los controladores directamente a los componentes React. \\
+        Arquitectura & internachi/modular v2.3 & Habilita la separación en Bounded Contexts herméticos dentro del monolito, con rutas, modelos y tests propios por módulo. \\
+        Base de Datos & PostgreSQL 17 & Robustez, soporte JSONB para el contenido TipTap y rendimiento en cargas mixtas de lectura/escritura. \\
+        Colas (prod) & Redis 7 & Backend de colas en producción. Snapshotting RDB garantiza persistencia de jobs ante reinicios. \\
+        Editor & TipTap (ProseMirror) & Editor headless basado en árbol de documento. Integración nativa con Radix UI sin imponer estilos propios. \\
+        Estilos & TailwindCSS v4 & Framework de utilidades CSS moderno con integración vía \texttt{@tailwindcss/vite}. \\
+        Email & Resend & Proveedor de email transaccional con SDK oficial para PHP. Dominio \texttt{freetter.app} verificado. \\
+        Servidor Web & Nginx & Sirve assets estáticos de Vite y actúa como proxy inverso para PHP-FPM. \\
+        Runtime PHP & PHP 8.4-FPM & Configurado con \texttt{pm.max\_children} ajustado para no superar los 2GB de RAM. OPcache activo. \\
+        SSL & Certbot / Let's Encrypt & Cifrado TLS de extremo a extremo sin coste de licencia. \\
+        CI & GitHub Actions & Automatización de tests e integración continua en cada push y pull request. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\finbloque
+
+% --- BLOQUE 3 ---
+\section{5. Producto y Experiencia}
+
+\subsection{5.1. Diseño de MVP}
+El diseño del Producto Mínimo Viable (MVP) para Freetter se sustenta en una estrategia de desarrollo incremental Agile, priorizando la estabilidad y la demostración de la viabilidad técnica y funcional de la plataforma. La hoja de ruta del MVP se segmenta en cuatro fases consecutivas.
+
+\textbf{Fase 1: Core} --- Se concentró en establecer los pilares estructurales del sistema: la implementación completa del sistema de autenticación mediante magic link (single-use, con rate limiting persistente por tabla propia y token hash almacenado), la definición exhaustiva del modelo de datos y sus relaciones en PostgreSQL 17 y la integración básica del editor de contenido enriquecido TipTap para la creación de newsletters en borrador.
+
+\textbf{Fase 2: Envío} --- Abordó el flujo funcional crítico, desarrollando la gestión de suscriptores, incluyendo la importación de archivos CSV (procesada como job asíncrono con detección de duplicados agnóstica de base de datos), y el proceso de conversión del contenido estructurado JSONB de TipTap a un HTML seguro compatible con clientes de correo, utilizando el paquete backend \texttt{ueberdosis/tiptap-php}. El envío masivo se implementó a través de colas de trabajo asíncronas.
+
+\textbf{Fase 3: Funciones Adicionales} --- Se incorporaron los elementos de colaboración y la dimensión social: el sistema de cinco roles (Owner, Admin, Editor, Writer, Viewer) para la gestión de permisos dentro del workspace, y el módulo de Community con sus ocho modelos de interacción. La vista de previsualización con Carbon Tracking también se completó en esta fase. Cabe advertir que la implementación de estas funcionalidades no se realizó a costa de la estabilidad del MVP, sino que se integró de forma incremental con cobertura de tests, asegurando que cada nueva función añadida no introdujera regresiones en los flujos núcleo ya establecidos.
+
+\textbf{Fase 4: Pulido y Sostenibilidad} --- Integración del módulo de donaciones mediante enlace externo, el Explorer público básico y la implementación del cálculo estático de huella de carbono por envío. La integración de Resend como proveedor SMTP real activó el envío transaccional efectivo en producción con dominio \texttt{freetter.app} verificado. Esta fase está pendiente en la interfaz de usuario, aunque toda la arquitectura de datos se ha diseñado para incorporarlas sin reescrituras.
+
+\subsection{5.2. Implementación Headless con TipTap}
+\notamargen{\textbf{Headless}: Patrón de diseño en el que una librería provee la lógica y el comportamiento pero no impone ningún estilo visual, dejando total libertad al desarrollador para la UI. \par\vspace{0.8ex} \textbf{ProseMirror}: Motor de edición de texto rico basado en árbol de documento tipado, sobre el que se construye TipTap.}
+Una de las decisiones de diseño más significativas en el frontend de Freetter fue la elección del editor de contenido enriquecido. La solución adoptada es \textbf{TipTap} (\texttt{@tiptap/core}, \texttt{@tiptap/react}, \texttt{@tiptap/starter-kit}), un editor headless construido sobre el motor ProseMirror, y la justificación de esta elección frente a alternativas prefabricadas merece un análisis detallado.
+
+\textbf{La filosofía headless como ventaja estratégica:}
+
+TipTap opera bajo el principio de ser completamente agnóstico de la interfaz de usuario: no impone ningún estilo CSS, ningún componente visual propio ni ninguna estructura DOM predefinida. Esto contrasta radicalmente con editores que ofrecen una UI ``lista para usar'' pero a costa de encadenar al desarrollador a sus propios estilos y componentes, dificultando la coherencia visual con el sistema de diseño de la aplicación.
+
+En el contexto de Freetter, esta libertad fue determinante. El sistema de diseño de la plataforma se construyó sobre una combinación de \textbf{Radix UI} (componentes headless con accesibilidad WAI-ARIA garantizada) y \textbf{Tailwind v4} (utilidades CSS). Integrar un editor que impusiera sus propios estilos cerrados habría creado una fricción visual irreconciliable con este sistema. TipTap, al ser headless, se integró de forma nativa: los menús flotantes, las barras de herramientas de bloque y los controles de formato se implementaron como componentes Radix UI normales, con los mismos tokens de diseño que el resto de la interfaz.
+
+\textbf{ProseMirror como motor de árbol de documento:}
+
+La decisión de usar TipTap implica implícitamente optar por ProseMirror como motor subyacente. ProseMirror representa el contenido como un \textbf{árbol de documento} tipado, donde cada nodo tiene un tipo definido y unas relaciones padre-hijo estrictas. Esta arquitectura garantiza integridad estructural del documento, control total sobre el cursor y su posición, y la posibilidad de implementar transformaciones complejas de forma predecible.
+
+Esta estructura de árbol tiene una consecuencia directa en la capa de persistencia: el contenido se serializa a JSON de forma natural, produciendo un árbol de nodos y marcas que se almacena en el campo JSONB de \texttt{publishing\_posts} en PostgreSQL 17. En el backend, el paquete \texttt{ueberdosis/tiptap-php} (v2.1) procesa este JSON para generar HTML sanitizado y compatible con clientes de email, aplicando reglas estrictas para prevenir la inyección de código malicioso (XSS).
+
+\textbf{Componentes personalizados desarrollados:}
+
+Sobre la base headless de TipTap, Freetter ha implementado menús flotantes personalizados (\textit{floating menus}) que aparecen contextualmente al seleccionar texto, herramientas de bloques propias para insertar elementos especiales, y controles de formato integrados en el sistema de diseño de la plataforma. El conjunto resultante de componentes específicos de TipTap contribuye significativamente al total de \textbf{169 componentes exportados} en \texttt{resources/js}, ilustrando la complejidad real del frontend.
+
+\subsection{5.3. Estado de Implementación (Corte: 16 abril 2026)}
+A continuación se detalla el estado real de implementación de los módulos del backend a fecha de corte del presente documento. La suite global ejecutada en la iteración de integración confirmó \textbf{244 tests pasando con 538 aserciones}, validando la ausencia de regresiones en los flujos núcleo intermodulares.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} >{\bfseries}l X l @{}}
+        \toprule
+        Módulo & Estado & Tests \\
+        \midrule
+        Identity & Magic link, workspaces, membresías, rate limiting, token single-use & Tests de auth completos \\
+        Publishing & Flujo creación/publicación integrado con eventos de dominio y TipTap & Integración \\
+        Audience & MVP completo: suscripción, importación CSV, integración event-driven & 16 tests (48 assert.) \\
+        Community & MVP completo: 8 modelos de interacción social con constraints de BD & 10 tests (33 assert.) \\
+        Delivery & MVP completo: campañas, webhooks de bounce, integración audience/activity & 9 tests (30 assert.) \\
+        Activity & Auditoría transversal operativa, trazabilidad de flujos críticos & Integración \\
+        UI Root & Landing, AuthModal (magic link), AuthenticatedHomeLayout, Dashboard & Build Vite OK \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{5.4. El Módulo Community: Un Ecosistema Social Completo}
+El módulo \texttt{Community} de Freetter trasciende la noción de un simple sistema de comentarios para constituir un auténtico sub-ecosistema de interacción social, con ocho modelos de interacción diferenciados. Esta riqueza funcional está diseñada para fomentar el engagement de la audiencia con el creador y entre los propios lectores.
+
+\begin{itemize}
+  \item \textbf{Comments} (\texttt{community\_comments}): Soporte de comentarios con threading básico mediante el campo \texttt{parent\_id}, permitiendo respuestas anidadas. Los roles Owner, Admin y Editor pueden ocultar comentarios mediante soft delete, manteniendo la trazabilidad para auditoría.
+  \item \textbf{Likes} (\texttt{community\_likes}): Reacciones de aprobación sobre posts. La unicidad se garantiza por constraint de base de datos a nivel de \texttt{user\_id} y \texttt{post\_id}, impidiendo múltiples likes del mismo usuario.
+  \item \textbf{Followers} (\texttt{community\_followers}): Capacidad de seguir a otros creadores, también con unicidad garantizada por constraint, construyendo un grafo social explícito entre los usuarios de la plataforma.
+  \item \textbf{Bookmarks} (\texttt{community\_bookmarks}): Permite a los lectores guardar posts para su consulta posterior, creando una lista de lectura personal dentro de la plataforma. En iteraciones futuras se planea enriquecer esta funcionalidad con la posibilidad de guardar fragmentos de texto seleccionados como bookmarks enriquecidos con notas del usuario.
+  \item \textbf{Reposts} (\texttt{community\_reposts}): Posibilidad de republicar contenido de otros creadores, amplificando el alcance orgánico de las newsletters. Esta decisión responde a la ética del proyecto: fomentar la difusión orgánica sin depender de algoritmos de recomendación ni métricas de popularidad basadas en Likes.
+  \item \textbf{Muted Users} (\texttt{community\_muted\_users}): Permite a un usuario silenciar a otro, filtrando su contenido del feed sin necesidad de bloqueo explícito.
+  \item \textbf{Blocked Users} (\texttt{community\_blocked\_users}): Control más estricto que el silenciamiento; un usuario bloqueado no puede interactuar de ningún modo con el que lo bloqueó.
+  \item \textbf{Post Reports} (\texttt{community\_post\_reports}): Sistema de denuncia de contenido que permite a la comunidad señalar publicaciones que incumplan las normas, habilitando la moderación comunitaria.
+\end{itemize}
+
+Cada interacción se registra en el módulo \texttt{Activity} como un log inmutable, permitiendo el análisis posterior de patrones de comportamiento y la detección de anomalías. Todas las operaciones de escritura sobre estas tablas pasan por políticas de autorización que verifican el rol del usuario dentro del workspace antes de ejecutar la acción.
+
+\subsection{5.5. Funcionalidades Futuras}
+La arquitectura modular de Freetter fue diseñada específicamente para facilitar un crecimiento funcional sin requerir reescrituras profundas.
+
+\textbf{Versión 1.1} --- Mejora inmediata de todos los puntos anteriormente mencionados, completando la interfaz de usuario para Community, Bookmarks enriquecidos, y las funciones de Reports y Blocks.
+
+\textbf{Versión 1.2} --- Implementación total de donaciones, Explorer público avanzado con filtros por etiquetas y búsqueda de texto completo, y la integración de un sistema de notificaciones en tiempo real para interacciones sociales.
+
+\textbf{Versión 2.0} --- Visión comunitaria y avanzada: múltiples workspaces por usuario, herramientas de comentarios colaborativos en borradores, integración con sistemas externos a través de plataformas de automatización (como n8n) y creación de un marketplace de plantillas.
+
+\subsection{5.6. Estrategia de Diseño y UX}
+La Estrategia de Diseño y Experiencia de Usuario (UX) constituye un pilar central de Freetter, concebido para que la plataforma sea igualmente accesible para creadores con experiencia técnica y para colectivos sin conocimientos avanzados. El diseño busca simplicidad en el flujo principal, minimizando los pasos entre la autenticación y el envío efectivo de una newsletter.
+
+Se ha priorizado la accesibilidad (WAI-ARIA) desde el inicio, apoyándose en los componentes headless de \textbf{Radix UI} (\texttt{@radix-ui/react-*}). Radix UI provee comportamientos interactivos complejos como dialogs, popovers, dropdowns y tooltips con accesibilidad estándar integrada, sin imponer estilos visuales propios. Esto permitió construir una biblioteca de \textbf{169 componentes exportados} en \texttt{resources/js} que combina la accesibilidad garantizada de Radix UI con la identidad visual propia de Freetter. La autenticación se resuelve mediante magic links, facilitando el acceso a perfiles de usuario menos técnicos. El diseño es completamente responsive, apoyándose en una paleta visual crema/negro con tipografía Satoshi.
+
+\subsection{5.7. Core Web Vitals}
+\notamargen{\textbf{LCP}: Largest Contentful Paint. Tiempo hasta que el elemento visual más grande de la página es visible. \par\vspace{0.8ex} \textbf{CLS}: Cumulative Layout Shift. Inestabilidad visual acumulada. \textbf{INP}: Interaction to Next Paint. Latencia de respuesta a la interacción del usuario.}
+La optimización del rendimiento y la calidad de la experiencia de usuario se evalúan mediante las métricas Core Web Vitals (CWV), consideradas desde la fase de diseño arquitectónico. Freetter establece objetivos claros en estas métricas para garantizar una navegación fluida a pesar de las limitaciones del servidor.
+
+El objetivo para el LCP se establece en menos de 2,5 segundos en las páginas clave del dashboard y en las vistas públicas. Para el CLS, se trabaja para mantenerlo por debajo de 0,1, asegurando que los componentes dinámicos tengan su espacio preasignado. El INP debe mantenerse por debajo de 200 milisegundos, mediante la gestión eficiente del estado y la carga de componentes.
+
+La arquitectura que combina Laravel y React a través de Inertia.js facilita el cumplimiento de estos objetivos mediante la carga diferida (lazy loading) de componentes pesados, la división de código con Vite y el principio de \textit{Server-Side First} que reduce la necesidad de gestión de estado compleja en el cliente.
+\finbloque
+
+% --- BLOQUE 4 ---
+\section{6. Ingeniería y Operaciones}
+
+\subsection{6.1. Seguridad y Protección de Datos (GDPR)}
+La seguridad se establece como un requisito de primera clase en Freetter, integrando medidas proactivas que van desde la capa de autenticación hasta la validación de la propiedad de los recursos. El proyecto adopta el modelo de autenticación sin contraseñas mediante magic links, implementado con las siguientes garantías técnicas:
+
+\begin{itemize}
+  \item \textbf{Token single-use}: cada magic link solo puede consumirse una vez. Se persiste el hash (\texttt{sha256}) del token con \texttt{consumed\_at} en la tabla \texttt{identity\_magic\_link\_tokens}; el segundo consumo devuelve HTTP 403 inmediatamente.
+  \item \textbf{Rate limiting persistente}: se bloquean solicitudes de magic link por IP/email tras 6 intentos en 1 minuto (HTTP 429) mediante la tabla \texttt{identity\_magic\_link\_requests}, sin dependencia del driver global de caché, garantizando estabilidad en todos los entornos.
+  \item \textbf{Caducidad limitada}: los enlaces tienen una ventana de expiración configurable mediante URL firmada de Laravel (\texttt{Signed Routes}).
+\end{itemize}
+
+A nivel de protección de la aplicación web, se implementan controles esenciales para mitigar riesgos comunes: protección CSRF en todas las operaciones que modifiquen el estado del sistema, sanitización rigurosa del contenido generado por TipTap en el backend mediante \texttt{ueberdosis/tiptap-php} para prevenir ataques XSS, y rate limiting en rutas sensibles como el login y el proceso de envío de newsletters.
+
+Respecto al cumplimiento del GDPR, el diseño de Freetter se alinea con la normativa desde el inicio. Esto se traduce en la obligación de ofrecer al usuario la capacidad de exportar sus datos personales y la implementación de mecanismos robustos para la eliminación de cuentas y sus datos asociados. Para fines de auditoría, se utiliza la estrategia de soft deletes en entidades críticas como las newsletters y los suscriptores, y el módulo Activity registra de forma inmutable los eventos de dominio relevantes, cumpliendo con los requisitos de trazabilidad que exige la normativa europea.
+
+\subsection{6.2. Análisis de Complejidad por Módulo}
+El desarrollo del MVP se realizó bajo la premisa de simplificar módulos complejos para asegurar la viabilidad dentro de un proyecto individual con recursos limitados. Se identificaron tres áreas principales de complejidad que requerían mitigación activa:
+
+\begin{itemize}
+  \item \textbf{Editor de Contenido (TipTap)}: La implementación se limita a un conjunto acotado de extensiones esenciales de TipTap (párrafo, encabezado, lista, imagen, cita y código). Esta simplificación cubre las necesidades básicas de redacción al tiempo que reduce la superficie de ataque (XSS) y la carga de mantenimiento del frontend. El contenido se serializa como árbol JSONB y se sanitiza en el backend antes de convertirse a HTML de email.
+
+  \item \textbf{Envío Masivo de Emails}: Un envío sin control puede agotar la memoria del servidor de 2GB o exceder los límites del proveedor. La mitigación técnica incluye el uso de \texttt{cursor()} y procesamiento en chunks (lotes de 100 elementos) al iterar sobre la lista de suscriptores, y colas de trabajo con throttling limitando la tasa a 60 correos por minuto para respetar los límites de Resend.
+
+  \item \textbf{Importación de Suscriptores por CSV}: La carga de archivos grandes se procesa como un job asíncrono en la cola. La importación incluye detección de duplicados agnóstica de base de datos (mediante hash en memoria para evitar dependencias de características SQL específicas) y mensajes de error claros y específicos que orientan al usuario sobre cada registro problemático.
+\end{itemize}
+
+\subsection{6.3. Despliegue e Infraestructura}
+\notamargen{\textbf{FPM}: FastCGI Process Manager. Implementación alternativa de PHP para alta carga, con gestión avanzada de procesos hijo. \par\vspace{0.8ex} \textbf{OPcache}: Extensión de PHP que almacena bytecode precompilado en memoria, eliminando la necesidad de parsear y compilar los scripts en cada petición.}
+La infraestructura de producción de Freetter se implementa sobre un Droplet de DigitalOcean (\texttt{ubuntu-s-1vcpu-2gb-70gb-intel-ams3}), una elección que representa las restricciones reales de un MVP comercialmente viable: \textbf{1 vCPU, 2GB de RAM y 70GB de almacenamiento local}. Esta restricción es, al mismo tiempo, una limitación y un motor de decisiones de calidad: limitar los recursos desde el primer día asegura que el software sea eficiente por diseño, no por casualidad.
+
+\textbf{Stack del Servidor en Producción:}
+
+\begin{itemize}
+  \item \textbf{Nginx}: Servidor web altamente eficiente que sirve los archivos estáticos empaquetados por Vite (JS, CSS, fuentes) directamente desde el sistema de archivos, sin involucrar a PHP, y actúa como proxy inverso para las peticiones dinámicas hacia PHP-FPM.
+  \item \textbf{PHP 8.4-FPM}: El runtime de PHP con arquitectura Fast Process Manager. Se ha ajustado el parámetro \texttt{pm.max\_children} para establecer un límite estricto en el número de procesos hijo simultáneos, garantizando que el consumo total de memoria de PHP no supere la barrera de los 2GB disponibles y previniendo caídas totales del servicio por ``Out of Memory''. El uso de OPcache activo permite un rendimiento óptimo para el tráfico habitual.
+  \item \textbf{PostgreSQL 17}: Centralizado en el mismo Droplet, con configuraciones de autovacuum ajustadas para manejar la rotación de datos en tablas de alta escritura como \texttt{activity\_logs} y \texttt{jobs}. Los índices en las queries frecuentes de \texttt{audience\_subscribers} e \texttt{identity\_users} son esenciales para mantener los tiempos de respuesta dentro de los objetivos de Core Web Vitals.
+  \item \textbf{Redis 7}: Configurado con snapshotting en disco (RDB) para no perder trabajos asíncronos pendientes en memoria ante eventuales reinicios del servidor. Un servicio Supervisor gestiona y reinicia automáticamente los procesos de queue workers 24/7.
+\end{itemize}
+
+\textbf{Seguridad y Automatización:}
+
+La gestión SSL se realiza con \textbf{Certbot (Let's Encrypt)}, garantizando cifrado TLS de extremo a extremo sin costes iniciales de licencia. El dominio principal \texttt{freetter.app} fue registrado en dominio.com, configurando registros A/AAAA apuntando al Droplet y los registros MX, SPF, DKIM y DMARC necesarios para el envío de correos con Resend, asegurando la entregabilidad y autenticidad de los emails transaccionales.
+
+El proceso de despliegue se automatiza mediante dos scripts de Bash dedicados:
+\begin{itemize}
+  \item \textbf{\texttt{deploy.sh}}: Script de integración continua pragmática que automatiza la obtención del código (git pull), la instalación de dependencias (composer install, npm ci), la compilación de assets (npm run build), la ejecución de migraciones (php artisan migrate --force) y la limpieza de cachés, directamente en producción sin depender de plataformas CI/CD costosas.
+  \item \textbf{\texttt{backup.sh}}: Cronjob ejecutado diariamente a las 3:00 AM que realiza un volcado completo de la base de datos mediante \texttt{pg\_dump}, garantizando el Disaster Recovery del negocio con retención configurable de snapshots.
+\end{itemize}
+
+\subsection{6.4. Estrategia Dual de Colas: Desarrollo vs.\ Producción}
+Una de las decisiones de configuración más pragmáticas y justificadas de Freetter es el uso de \textbf{backends de colas distintos} en función del entorno de ejecución. Esta dualidad no es un accidente de configuración, sino una decisión arquitectónica deliberada que optimiza la experiencia del desarrollador (DX) en local sin comprometer el rendimiento en producción.
+
+\textbf{Entorno de Desarrollo (\texttt{QUEUE\_CONNECTION=database}):}
+
+El archivo \texttt{.env} de desarrollo configura el sistema de colas para usar la propia base de datos PostgreSQL como backend. Esto significa que los jobs pendientes se almacenan en la tabla \texttt{jobs} de PostgreSQL. La ventaja de esta configuración es su simplicidad radical: el desarrollador no necesita instalar ni arrancar Redis para trabajar. Los jobs son inspeccionables directamente con SQL, los fallos aparecen en \texttt{failed\_jobs} y el comportamiento de las colas puede reproducirse sin servicios adicionales. Esta decisión reduce las fricciones de onboarding para nuevos colaboradores y facilita el desarrollo en entornos con recursos limitados.
+
+\textbf{Entorno de Producción (\texttt{QUEUE\_CONNECTION=redis}):}
+
+El archivo \texttt{.env.production.example} impone explícitamente \texttt{QUEUE\_CONNECTION=redis}. La justificación de este cambio es estructural: en un servidor de producción real, una newsletter enviada a miles de suscriptores y una importación simultánea de un archivo CSV generarían miles de jobs en cuestión de segundos. Si estos jobs se almacenan en PostgreSQL, cada inserción, actualización y eliminación de un job compite directamente con las queries de la aplicación web en la misma base de datos. La degradación del rendimiento en este escenario sería severa.
+
+Redis, al ser una base de datos en memoria con estructuras de datos nativas para colas (listas con operaciones atómicas LPUSH/BRPOP), procesa esta carga de forma ultrarrápida sin penalizar en ningún momento las transacciones de PostgreSQL. Los workers de la cola se mantienen activos 24/7 mediante \textbf{Supervisor} (\texttt{freetter-worker.conf}), garantizando que los jobs se consuman en tiempo real.
+
+\subsection{6.5. Estrategia DevOps}
+La Estrategia DevOps de Freetter se basa en la semi-automatización de la integración y el despliegue para garantizar la calidad y la reproducibilidad. Se utiliza un flujo Git basado en feature branching, donde las ramas se integran en \texttt{develop} y posteriormente en \texttt{main}. El motor de la automatización previsto es GitHub Actions para la Integración Continua (CI), todavía no implementada completamente. Actualmente todas las comprobaciones de calidad se realizan de forma manual, siendo la intención automatizarlas para eliminar cualquier fricción en el proceso de integración.
+
+A nivel de observabilidad, el proyecto incorpora herramientas de monitorización básica:
+\begin{itemize}
+  \item \textbf{UptimeRobot}: Monitoreo gratuito del tiempo de actividad (uptime) del Droplet cada cinco minutos, con alertas por email ante caídas.
+  \item \textbf{Sentry}: Seguimiento de errores en producción, capturando excepciones con contexto completo (stack trace, datos del request) hasta el límite gratuito de 5.000 eventos mensuales.
+  \item \textbf{Laravel Telescope}: Herramienta de debugging y monitorización solo en el entorno de desarrollo, deshabilitada en producción para no incurrir en sobrecarga de memoria.
+\end{itemize}
+\finbloque
+
+% --- BLOQUE 5 ---
+\section{7. Cierre}
+
+\subsection{7.1. Testing}
+\notamargen{\textbf{Feature test}: Prueba que verifica el comportamiento de un flujo de usuario completo a través de múltiples capas del sistema (HTTP, BD, eventos). \par\vspace{0.8ex} \textbf{Aserción}: Comprobación explícita dentro de un test que verifica que un estado o valor es el esperado. Freetter promedia más de 2 por test.}
+La estrategia de testing implementada en Freetter se diseñó no solo para validar la funcionalidad, sino para garantizar la calidad en los flujos de negocio más críticos y prevenir regresiones silenciosas en la comunicación inter-módulo. El enfoque priorizado se divide en tres niveles que buscan asegurar una cobertura significativa en los módulos sensibles.
+
+Los \textbf{tests de características} (feature tests) se establecen como prioridad principal. Estos tests cubren los flujos de usuario completos, verificando que un usuario con el rol adecuado (Owner, Editor o Writer) puede crear, editar y publicar newsletters, que los usuarios con permisos restringidos no pueden ejecutar acciones que excedan su alcance, y que el acto de envío genera los trabajos esperados en las colas asíncronas.
+
+Los \textbf{tests unitarios} se concentran en la lógica de negocio sensible: la correcta conversión del contenido estructurado JSONB de TipTap a HTML seguro (vital para prevenir XSS) mediante la integración con \texttt{tiptap-php}, y la consistencia del cálculo estimado de la huella de carbono para diferentes entradas.
+
+Los \textbf{tests de integración} se enfocan en simular la interacción con servicios externos y la orquestación event-driven entre módulos. La ejecución determinista de jobs de importación en tests garantiza resultados independientes del entorno y del worker.
+
+La validación acumulada refleja un total de \textbf{244 tests pasando con 538 aserciones} en la suite integrada, distribuyéndose aproximadamente como sigue:
+
+\begin{itemize}
+  \item Identity (magic link, workspaces, invitaciones, rate limiting): tests de autenticación y membresía completos.
+  \item Audience (suscriptores, importación CSV, event-driven): 16 tests, 48 aserciones.
+  \item Community (comentarios, likes, follows, moderación): 10 tests, 33 aserciones.
+  \item Delivery (campañas, bounces, webhooks): 9 tests, 30 aserciones.
+  \item Publishing, Activity y tests de raíz e integración global: el volumen restante hasta 244 tests y 538 aserciones.
+\end{itemize}
+
+La distribución de los 231 tests modulares se realiza en los seis módulos bajo \texttt{app-modules/} y los 13 tests restantes en la suite raíz de \texttt{tests/}. La alta densidad de aserciones (más de 2 por test de media) refleja el uso de aserciones compuestas que validan no solo el código de respuesta HTTP, sino también el estado de la base de datos, los eventos despachados y la ausencia de efectos secundarios no deseados.
+
+\subsection{7.2. Riesgos y Limitaciones}
+La viabilidad del MVP de Freetter se basa en una gestión proactiva de los riesgos inherentes al contexto de desarrollo. Reconocer estos límites refuerza la credibilidad del proyecto y la comprensión realista del contexto operativo.
+
+\textbf{Riesgos técnicos gestionados}:
+\begin{itemize}
+  \item \textbf{Memoria agotada en envíos masivos}: Mitigado mediante \texttt{cursor()} y procesamiento por lotes (chunks de 100 elementos). \textit{Estado: cerrado}.
+  \item \textbf{Rate limiting del proveedor de email}: Mitigado mediante colas de trabajo con throttling a 60 envíos por minuto. \textit{Estado: cerrado}.
+  \item \textbf{Timeout en importación CSV}: Gestionado procesando la carga del fichero como job asíncrono. \textit{Estado: cerrado}.
+  \item \textbf{Reutilización de magic links}: Implementado token single-use con \texttt{consumed\_at} persistido en base de datos. \textit{Estado: cerrado}.
+  \item \textbf{Abuso de solicitudes de magic link}: Implementada tabla \texttt{identity\_magic\_link\_requests} para bloqueo por IP/email. \textit{Estado: cerrado}.
+  \item \textbf{Redis caído en producción}: RDB configurado para persistencia; plan de contingencia con fallback a sync driver. \textit{Estado: mitigado}.
+\end{itemize}
+
+\textbf{Limitaciones de alcance (trade-offs conscientes)}:
+\begin{itemize}
+  \item La funcionalidad de cálculo de huella de carbono se implementará como una estimación simplificada (tamaño\_email\_kb $\times$ num\_suscriptores $\times$ 0,0002 kg CO$_2$), suficiente para el objetivo de sensibilización del creador sin aspirar a una auditoría científica exhaustiva.
+  \item Funcionalidades avanzadas como la segmentación de suscriptores o el versionado exhaustivo de newsletters han sido diferidas estratégicamente a versiones posteriores.
+  \item La cobertura E2E visual (pruebas de navegación completa en navegador) está pendiente de implementación con Playwright, identificada como prioridad P1 para la siguiente iteración.
+\end{itemize}
+
+\subsection{7.3. Conclusiones}
+
+\subsubsection{Síntesis Global del Proyecto}
+
+Freetter se erige como un ejercicio de ingeniería de software responsable y una demostración integral de las competencias adquiridas en el ciclo de Desarrollo de Aplicaciones Web. El proyecto logra combinar una arquitectura web moderna y realista con una reflexión crítica sobre el modelo económico, social y ambiental de las plataformas tecnológicas dominantes.
+
+El MVP demuestra la viabilidad de una alternativa ética y libre, rechazando explícitamente los modelos de comisiones elevadas y funcionalidades bloqueadas de competidores como Substack y Mailchimp. Al estar bajo la licencia AGPLv3, el proyecto garantiza que el código de cualquier servicio SaaS derivado permanezca abierto, fomentando la gobernanza comunitaria y previniendo la privatización futura.
+
+Técnicamente, el proyecto ha abordado desafíos complejos bajo restricciones severas. Se diseñó un monolito modular basado en Laravel 12 que integra React 19 mediante Inertia.js v3. Se implementó un editor de contenido headless con TipTap sobre ProseMirror, integrado de forma nativa con Radix UI. Se configuraron colas asíncronas con Redis en producción y una estrategia dual de backend que maximiza el DX en desarrollo. La arquitectura event-driven entre los seis módulos mantiene la cohesión sin acoplamiento directo, con 244 tests y 538 aserciones que validan cada flujo crítico. El envío transaccional real fue activado mediante Resend con dominio verificado, cerrando el flujo completo Landing $\rightarrow$ Magic Link $\rightarrow$ Sesión $\rightarrow$ Dashboard en producción.
+
+Se integró y configuró el dominio \texttt{freetter.app} con certificado TLS gratuito (Let's Encrypt/Certbot), configurando los registros DNS necesarios (A, AAAA, MX, SPF, DKIM, DMARC) para garantizar la entregabilidad de los correos transaccionales y la navegación segura de los usuarios.
+
+La conclusión técnica es que Freetter ha superado la fase de prototipo y ha ingresado en una fase de \textbf{MVP estable y validado}, listo para ciclos de mejora incremental (V1.1, V1.2) sin necesidad de reescrituras arquitectónicas.
+
+\subsubsection{Reflexión en Contexto Académico y de Impacto Social}
+
+Desde la perspectiva académica, el proyecto demuestra las siguientes capacidades transversales:
+
+\begin{itemize}
+  \item \textbf{Arquitectura web escalable}: Diseño modular mediante bounded contexts que evita el monolito amorfo. Cada dominio evoluciona con autonomía, soportando crecimiento sin refactorización central.
+
+  \item \textbf{Seguridad integral}: De autenticación (magic link single-use con rate limiting, firma temporal, hash sha256) a sanitización de contenido rico (prevención de XSS mediante tiptap-php), pasando por control granular de permisos per-rol (Owner/Admin/Editor/Writer/Viewer).
+
+  \item \textbf{DevOps realista}: Tests ejecutados en cada push, linting con Pint, versionado disciplinado en ramas, monitorización básica en producción (Sentry, UptimeRobot), despliegue automatizado mediante scripts Bash.
+
+  \item \textbf{Optimización de rendimiento bajo restricciones}: Operación en servidor de 2GB de RAM mediante diseño de colas asíncronas (Redis en producción), lazy loading de componentes (Inertia), índices en consultas frecuentes (PostgreSQL 17), PHP 8.4-FPM con max\_children calibrado.
+
+  \item \textbf{Responsabilidad ética en arquitectura}: Elegir AGPLv3 para prevenir privatización, rechazar modelos extractivos desde el inicio, integrar carbon tracking para sensibilizar sobre impacto ambiental, y priorizar cumplimiento GDPR desde el diseño inicial.
+\end{itemize}
+
+Desde la perspectiva de impacto social, Freetter aborda una brecha real en el ecosistema global de plataformas:
+
+\begin{itemize}
+  \item Plataformas dominantes como Substack (comisión 10\%) y Mailchimp (adquirida por Intuit con cambios de modelo restrictivos) han eliminado alternativas accesibles para creadores independientes sin presupuesto.
+
+  \item Freetter propone una solución 100\% gratuita y abierta, permitiendo que colectivos sociales (ONGs, grupos comunitarios, activistas, freelancers) accedan a herramientas profesionales de comunicación sin coste económico ni censura de contenido ideológico (dentro de límites legales).
+
+  \item La integración de carbon tracking no es decorativa: busca sensibilizar a creadores sobre el coste ambiental invisible del envío masivo de correos. Visualizar la huella de carbono de un envío a miles de suscriptores abre la puerta a decisiones conscientes.
+
+  \item La licencia AGPLv3 garantiza que la comunidad no pueda ser privatizada: cualquier instancia SaaS comercial que derive de Freetter debe publicar su código fuente, previniendo futuros encierros como los que padecieron usuarios de Mailchimp tras su adquisición corporativa.
+\end{itemize}
+
+\subsubsection{Lecciones Aprendidas y Recomendaciones para Evolución}
+
+El proceso de desarrollo de Freetter ha extraído lecciones clave de ingeniería y gobernanza:
+
+\begin{enumerate}
+  \item \textbf{MVP incremental es viabilidad real}: La segmentación en fases (Core, Envío, Funciones, Pulido) permitió validar riesgos tempranamente y ajustar expectativas sin abandonar el proyecto. Sin esta estrategia, el alcance del sistema habría sido inmanejable para un proyecto individual.
+
+  \item \textbf{Event-driven reduce acoplamiento y facilita testing}: La integración entre módulos por listeners centralizados en EventServiceProvider resultó más mantenible que el acoplamiento directo. Los tests pueden verificar que los eventos correctos se dispatchen sin ejecutar la cadena completa de listeners.
+
+  \item \textbf{Restricciones técnicas fuerzan decisiones buenas}: El servidor de 2GB impidió optar por arquitecturas complejas. El monolito modular, inicialmente percibido como compromiso, resultó ser la decisión correcta por simplicidad operativa y coherencia transaccional. Asimismo, la elección del plan gratuito de Resend, con sus limitaciones de envío, forzó optimizaciones en el manejo de colas y la gestión de envíos en lotes.
+
+  \item \textbf{Hardening de seguridad es iterativo, no de una vez}: La autenticación no fue segura en el primer sprint. Cada iteración añadió defensas (single-use real, rate limiting persistente, hash de token). Los 244 tests permitieron refactorizar sin miedo a regresiones silenciosas.
+
+  \item \textbf{La dualidad de entornos de colas es un patrón válido}: Usar database para colas en desarrollo y Redis en producción no es inconsistencia sino pragmatismo bien justificado. Esta separación debe documentarse explícitamente en el \texttt{.env.example} de cualquier proyecto similar.
+
+  \item \textbf{Ética en arquitectura tiene coste hoy pero valor mañana}: Elegir AGPLv3, rechazar comisiones, integrar carbon tracking complican el roadmap inicial. A largo plazo, diferencian Freetter de alternativas privatizables y alinean incentivos con usuarios.
+\end{enumerate}
+
+Para la evolución inmediata hacia V1.1 y posterior, se recomienda:
+
+\begin{enumerate}
+  \item \textbf{Desacoplar notificaciones a cola}: El envío de magic links debería ser un job asíncrono en Redis, no un bloqueo sincrónico en el request HTTP. Esto reducirá la latencia percibida en login/register.
+
+  \item \textbf{Añadir tests E2E con Playwright}: Existe cobertura robusta de unit/feature, pero sin pruebas E2E visuales. Playwright permitiría validar el flujo completo Landing $\rightarrow$ Home $\rightarrow$ Dashboard en desktop y móvil sin intervención manual.
+
+  \item \textbf{Completar Dashboard y Settings}: Las vistas base existen en estructura. Los casos de negocio deben completarse: listado de newsletters, crear/editar con TipTap, estadísticas básicas, configuración de donaciones, gestión del equipo.
+
+  \item \textbf{Implementar observabilidad mejorada}: Más allá de Sentry, añadir métricas de performance (lag promedio de colas, latencia de queries críticas) y logs estructurados JSON para debugging en producción.
+\end{enumerate}
+
+\subsubsection{Posicionamiento Final en Contexto de Competencia Global}
+
+Freetter ha alcanzado un estado donde sus fortalezas están claramente diferenciadas de sus competidores clave:
+
+\begin{table}[ht]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} >{\bfseries}p{2.3cm} X X X @{}}
+        \toprule
+        Aspecto & Freetter MVP & Substack & Ghost \\
+        \midrule
+        Modelo & 100\% gratuito, sin comisiones & 10\% de comisión en donaciones & Autohospedado, costos propios \\
+        Código Abierto & AGPLv3 (totalmente libre) & Propietario, cerrado & Open core, partes cerradas \\
+        Carbon Tracking & Integrado en MVP & No existe & No operativo \\
+        Facilidad Setup & Self-hosted simple (2GB RAM) & SaaS único, sin opción propia & Requiere DevOps, alta complejidad \\
+        Colaboración & 5 roles (Owner/Admin/Editor/ Writer/Viewer) & Solo owner & Limitada \\
+        Editor & TipTap headless + Radix UI & Editor propietario & Editor de Ghost (propio) \\
+        Módulo Social & 8 modelos de interacción & Comentarios básicos & Comentarios membresía \\
+        Tests & 244 tests, 538 aserciones & N/A & N/A \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+En síntesis, Freetter ocupa un nicho único en el ecosistema: \textbf{plataforma de newsletter open source, 100\% gratuita, sostenible, colaborativa, modular y ética}. No busca competir en cantidad de features con Substack, sino en principios fundamentales: libertad de código, transparencia económica, sostenibilidad ambiental y accesibilidad radical. Su viabilidad ha sido demostrada por el MVP operativo, con arquitectura que soporta escalado futuro sin reescrituras.
+
+\subsubsection{Reflexión Final}
+
+Freetter es más que un proyecto final: es una declaración de que la tecnología puede servir al bien común sin sacrificar coherencia técnica ni viabilidad operativa. El proyecto demuestra que elegir ética no requiere abandonar excelencia de ingeniería; al contrario, ambos se refuerzan mutuamente cuando las restricciones son reales y las decisiones están fundamentadas.
+
+Para la persona o colectivo que mantenga este código después de la entrega académica, la invitación es clara: extender, mejorar, adaptar. Freetter fue construido para crecer sin perder sus principios.
+
+\finbloque
+\newpage
+
+\section{Bibliografía}
+\begin{thebibliography}{99}
+
+\bibitem{laravel_queues}
+Laravel Documentation Contributors. (2025). \textit{Queues - Laravel 12.x Documentation}. Recuperado de \url{https://laravel.com/docs/12.x/queues}
+
+\bibitem{inertia_js}
+Inertia.js Team. (2025). \textit{Inertia.js v3 - Documentation}. Recuperado de \url{https://inertiajs.com/}
+
+\bibitem{react_core}
+React Core Team. (2025). \textit{React 19 - Hooks \& Performance}. Recuperado de \url{https://react.dev/}
+
+\bibitem{postgresql_jsonb}
+The PostgreSQL Global Development Group. (2025). \textit{PostgreSQL 17 Documentation - JSON Types \& Functions}. Recuperado de \url{https://www.postgresql.org/docs/17/datatype-json.html}
+
+\bibitem{redis_docs}
+Redis Ltd. (2025). \textit{Redis Documentation - Caching \& Persistence}. Recuperado de \url{https://redis.io/docs/}
+
+\bibitem{tiptap}
+Ueberdosis GmbH. (2025). \textit{TipTap - The headless rich-text editor framework}. Recuperado de \url{https://tiptap.dev/docs/editor/introduction}
+
+\bibitem{tiptap_php}
+Ueberdosis GmbH. (2025). \textit{tiptap-php - PHP package to work with Tiptap content}. Recuperado de \url{https://github.com/ueberdosis/tiptap-php}
+
+\bibitem{radix_ui}
+WorkOS. (2025). \textit{Radix UI - Unstyled, accessible components for building high-quality design systems and web apps}. Recuperado de \url{https://www.radix-ui.com/}
+
+\bibitem{prosemirror}
+Marijn Haverbeke. (2025). \textit{ProseMirror - A toolkit for building rich-text editors on the web}. Recuperado de \url{https://prosemirror.net/}
+
+\bibitem{laravel_framework}
+Taylor Otwell y Laravel Community. (2025). \textit{Laravel 12.x - The PHP Framework For Web Artisans}. Recuperado de \url{https://laravel.com/docs/12.x}
+
+\bibitem{modular_package}
+InterNACHI AG. (2025). \textit{internachi/modular - Modular Laravel Applications}. Recuperado de \url{https://github.com/InterNACHI/modular}
+
+\bibitem{resend_docs}
+Resend Inc. (2025). \textit{Resend API Documentation - Email API for developers}. Recuperado de \url{https://resend.com/docs}
+
+\bibitem{agplv3}
+Free Software Foundation. (2007). \textit{GNU Affero General Public License, Version 3}. Recuperado de \url{https://www.gnu.org/licenses/agpl-3.0.html}
+
+\bibitem{gdpr}
+Parlamento Europeo y Consejo de la Unión Europea. (2016). \textit{Reglamento General de Protección de Datos (GDPR) - Reglamento (UE) 2016/679}. Recuperado de \url{https://eur-lex.europa.eu/eli/reg/2016/679/oj}
+
+\bibitem{digitalocean_droplets}
+DigitalOcean. (2025). \textit{Droplets - Cloud Compute Products}. Recuperado de \url{https://docs.digitalocean.com/products/droplets/}
+
+\bibitem{nginx_docs}
+Nginx Inc. (2025). \textit{nginx documentation}. Recuperado de \url{https://nginx.org/en/docs/}
+
+\bibitem{php_fpm}
+PHP Group. (2025). \textit{PHP-FPM - FastCGI Process Manager}. Recuperado de \url{https://www.php.net/manual/en/install.fpm.php}
+
+\bibitem{letsencrypt}
+Internet Security Research Group (ISRG). (2025). \textit{Let's Encrypt - Free, automated, and open Certificate Authority}. Recuperado de \url{https://letsencrypt.org/docs/}
+
+\bibitem{tailwindcss_v4}
+Adam Wathan y Tailwind Labs. (2025). \textit{Tailwind CSS v4 Documentation}. Recuperado de \url{https://tailwindcss.com/docs}
+
+\bibitem{vite}
+Evan You y Vite Team. (2025). \textit{Vite - Next Generation Frontend Tooling}. Recuperado de \url{https://vitejs.dev/guide/}
+
+\end{thebibliography}
+\finbloque
+
+\end{document}

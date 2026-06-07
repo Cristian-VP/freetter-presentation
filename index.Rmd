@@ -1,0 +1,832 @@
+---
+title: 
+header-includes: \usepackage{float}
+always_allow_html: yes
+output:
+  revealjs::revealjs_presentation:
+    css: style/styles.css
+    smart: true
+    theme: night
+    incremental: true
+    center: true
+    transition: zoom
+    background-transition: fade
+    mathjax: local # null
+    self_contained: false
+    slide_level: 1
+    reveal_plugins: ["menu", "chalkboard"] 
+    autoSlide: true
+---
+
+
+# {data-background="https://cdna.asoundeffect.com/wp-content/uploads/2018/01/04011935/netflix-dark-sound.jpg" data-background-size="99.99% 99.99% " data-background-repeat="no-repeat"}
+
+<link href="https://fonts.googleapis.com/css2?family=Nixie+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@100&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+<style>
+.reveal section {
+  text-align: left;
+  margin-top: 2.8em;
+}
+</style>
+
+<div class="title">DARK TRIVIA</div>
+
+
+---  
+
+<center>
+Created by     
+Matt Malishev & Nicole Malishev      
+<a style="color:#E2DCC8;" href="https://darwinanddavis.github.io/DataPortfolio/"> 
+<img style="vertical-align:middle" src="img/h.png" width="60" height="60">
+</a>
+<a style="color:#E2DCC8;" href="https://twitter.com/darwinanddavis"> 
+<img style="vertical-align:middle" src="img/t.png" width="60" height="60">
+</a>
+<a style="color:#E2DCC8;" href="https://github.com/darwinanddavis/misc/tree/gh-pages/dark"> 
+<img style="vertical-align:middle" src="img/g.png" width="60" height="60">
+</a>
+<br>
+<span style="color:#E2DCC8;">@darwinanddavis</span>
+</center>
+  
+
+--- 
+
+<center>
+  <span style="font-size:500%;"><h4>SPOILER ALERT</h4></span>
+  <h2>Contains spoilers for all three seasons of <br>
+  <a
+  href="https://www.netflix.com/title/80100172">
+  <img style="vertical-align:middle"
+  src="https://imgix.bustle.com/uploads/image/2017/8/29/c8c8077a-10fc-44d5-93f0-da4e592a299e-netflix-logo-print_pms.jpg?w=800&auto=format%2Ccompress&cs=srgb&q=70&fit=crop&crop=faces&dpr=2" width="120" height="80">
+  DARK
+  </a>
+  </h2>
+</center>  
+
+---
+
+<center>
+Press `f` for fullscreen     
+Press `b` or use the pencil button on bottom left for blackboard to write your answers or just write your answers on paper       
+`DELETE` will clear current slide     
+</center>
+
+---  
+
+## How to play  
+
+<center>
+Press `left` or `right` arrows/keys to cycle through questions.  
+Press the `down` key twice to reveal the answer for that question. 
+<br><br>
+Try it out on the next slide.    
+</center>    
+
+--- 
+
+<div style="font-size:50%;"><h1>Warm up</h1></div>  
+<section class="text-align:left;">
+In season 2, episode 4, there are two pictures hanging on the left wall of Aleksander’s office at the nuclear power plant. 
+<br><br>  
+Calculate the monoisotopic mass for the black radioactive material Cesium 137 Jonas first uses to time travel.    
+<center><img src="img/arrow.png" width="40" height="40"></center>
+</section>
+
+<section></section>
+<section>
+<h2>Answer</h2>
+136.907089 Da    
+<br> 
+Play through the entire quiz first, then return to each question to check your answers.<br><br> Press the right arrow to begin.   
+</section>
+
+# {data-background="https://img.wallpapersafari.com/desktop/1920/1080/80/32/AIDXVa.jpg" data-background-size="99.99% 99.99% " data-background-repeat="no-repeat" data-transition="fade-in fade-out"}
+
+<p style = "font-size: 120px; text-align: right;"> Ready? </p>
+
+# 1   
+
+<section>
+What is Jonas’ dad's name?  
+(1 point)       
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Michael Kahnwald  
+</section>
+
+# 2
+
+<section>
+Who is Charlotte’s husband?   
+(1 point)
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Peter Doppler  
+</section>
+ 
+# 3
+
+<section>
+How do you spell police in German?  
+(1 point)     
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Polizei  
+</section>
+
+# 4
+
+<section>  
+What is the surname of the redhead boy that goes missing in 2019?  
+(1 point)  
+A. Obendorf  
+B. Burgendorf  
+C. Odendorf  
+D. Torbendorf
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Obendorf     
+</section>
+
+# 5
+
+<section>  
+Which famous person does Mikkel idolise?  
+(1 point) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Harry Houdini  
+</section>
+
+
+# 6
+
+<section>  
+What does Regina Tiedemann do for a living?  
+(1 point)   
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Hotel manager/works at a hotel       
+</section>
+
+# 7
+
+<section>  
+Where was the old blind man in the carriage going?  
+(2 points)    
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+To deliver a telegram warning people about time travel  
+</section>
+
+# 8  
+
+<section>  
+What is the significance of November 4, 2019?   
+(3 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+The date written on the letter to Jonas from his father instructing when to open it    
+</section>
+
+# 9
+
+<section>  
+After Katharina time travels, who tells her where to find Ulrich?     
+(1 point)      
+<br>
+A. Jonas    
+B. Hannah    
+C. Egon 
+</section>  
+
+<section></section>  
+
+<section>
+<h2>Answer</h2>
+Hannah     
+</section>
+
+# 10
+
+<section>  
+Who does young Noah kill in front of the cave?    
+(2 points)   
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+His father, Bartosz       
+</section>
+
+# 11
+
+<section>  
+What time does Mikkel go missing?   
+(2 points)
+<br>  
+A. 10:13  
+B. 10:14  
+C. 10:15  
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+10:13, as stated in the police report  
+</section>
+
+# 12
+
+<section>  
+What does _Sic Mundus Creatus Est_ mean?      
+(2 points)
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Thus the world was created  
+</section>
+
+# 13
+
+<section>  
+What is on Helene Alber's pendant?    
+(1 point)  
+<br>
+Bonus point: What does it represent?    
+(1 point)    
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+St Christopher  
+The patron saint of travel  
+</section>
+
+
+# 14 <img style="vertical-align:middle"src="https://vignette.wikia.nocookie.net/dark-netflix/images/5/5c/Heinrich_tannhaus_light.png/revision/latest/scale-to-width-down/350?cb=20200708033743" width="500" height="350">
+
+<section>  
+Name the character.  
+(5 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Heinrich Tannhaus  
+</section>
+
+# 15  
+
+<section>  
+Who are Hannah’s children?  
+(3 points)    
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Jonas Kahnwald (first world)    
+Silja Tiedemann (first world)  
+Jonas Kahnwald (unborn, origin world)      
+</section>
+
+# 16
+
+<section>  
+Which characters appear in all three worlds?  
+(3 points)      
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Jonas   
+Martha   
+Hannah  
+Torben    
+Peter    
+Katharina      
+</section>
+
+
+# 17
+
+<section>  
+How does Ulrich identify Mads at the morgue?  
+(1 point)    
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Cut on this chin        
+</section>
+
+
+# 18
+
+<section>  
+Draw the _Sic Mundus Creatus Est_ symbol.    
+Use the chalkboard option on the bottom left of the screen.    
+(1 point)  
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+<center>
+<img src="https://pbs.twimg.com/media/DowcASGX0AEyk-V?format=jpg&name=medium" width="400" height="400">
+</center>
+</section>
+
+# 19
+
+<section>  
+How many pages does Claudia rip out of the _Sic Mundus_ book in the bunker at the end of season 3?   
+(3 points)     
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Two, after she directs middle-aged Jonas to travel back to 2019. After Noah eventually kills Claudia, he retreives the pages from her body.      
+</section>  
+
+# 20  
+
+<section>  
+What is Silja’s surname?   
+(3 points)    
+
+A. Tiedemann  
+B. Kahnwald  
+C. Kruger  
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Tiedemann  
+</section>
+
+# 21
+
+<section>  
+In season 2 after Ulrich breaks out of the psychiatric hospital and reconnects with Mikkel, what's the first thing they do?   
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Drink orange juice  
+</section>
+
+# 22
+
+<section>  
+What time does Katharina tell Ulrich to meet her to escape?  
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+5:00 PM, the time her mother finishes work     
+</section>
+
+# 23 
+
+<section>  
+What is Bernd Doppler's relation to Helge Doppler?      
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Bernd is Helge's adoptive father    
+</section>
+
+# 24  
+
+<section> 
+What is Hannah's job?    
+(1 point) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Masseuse/physiotherapist    
+</section>
+
+# 25  
+
+<section>  
+What does 80's Ulrich have written on the back of his jacket?   
+(2 points)   
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+NO FUTURE  
+</section>
+
+# 26 <img style="vertical-align:middle" src="img/room.jpeg" width="450" height="350">
+
+<section> 
+Whose room is this?   
+(5 points)      
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>  
+Ulrich and Katharina's in the first world  
+</section>
+
+# 27
+
+<section>  
+What direction do the stairs go in Katharina's house in World 2?   
+(1 point)
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Right  
+</section>
+
+# 28  
+
+<section>  
+When someone time travels, what type of animals are found dead?  
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Birds and sheep      
+</section>
+
+# 29  
+
+<section>  
+Who is Agnes' dad?  
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Bartosz  
+</section>
+
+# 30  
+
+<section>  
+Who is the first person Jonas encounters when he first time travels?  
+(1 point)    
+
+A. Hannah Kruger  
+B. Egon Tiedemann  
+C. Charlotte Doppler  
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Young Hannah Kruger at the bus stop when she is with her father  
+</section>
+
+# 31 <img style="vertical-align:middle" src="img/p.jpeg" width="450" height="500">  
+
+<section>  
+Name the character.   
+(4 points)             
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Silja Tiedemann  
+</section>
+  
+# 32  
+
+<section>  
+What colour is Hannah's dress at Ulrich and Katharina’s house party?  
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Red  
+</section>
+
+# 33  
+
+<section>  
+List the people Martha and Jonas’ son kills.     
+(3 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Gustav Tannhaus  
+Claudia's assistant, Jasmin Trewen        
+Bernd Doppler     
+</section>
+
+# 34  
+
+<section>  
+What is the name of the book that H.G. Tannhaus authors?  
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+A Journey Through Time  
+</section>
+
+# 35  
+
+<section>  
+Middle-aged Jonas receives a letter from second world Martha. What does he do with it?  
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Burns it  
+</section>
+
+# 36  
+
+<section>  
+Who is Aleksander Kohler's brother?  
+(3 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Clausen, the task force detective brought into Winden. The director of the powerplant, Boris Niewald, steals the identity of Aleksander Kohler in 1987.          
+</section>
+
+# 37  
+
+<section>  
+What does Franziska hide in the metal tin she stores under the train tracks?  
+(2 points)    
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Hormone prescription (that she sells to Benni)   
+</section>
+
+# 38
+
+<section>  
+What is H.G. Tannhaus’ son’s name?        
+(1 point)  
+
+A. Marrion  
+B. Markell  
+C. Marek  
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Marek  
+</section>
+
+# 39  
+
+<section> 
+What sentence does Adam say to Jonas to reveal that they are the same person (in German)?  
+(3 points)
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Ich bin du  
+</section>
+
+# 40  
+
+<section>  
+Where does Katharina's name come from?  
+(2 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Hannah. After she meets Katharina's mother Helene as a child in front of the doctor's clinic in 1954, she introduces herself as Katharina.   
+</section>
+
+# 41  
+
+<section>
+Name all the characters who work in the police force.  
+(3 points)    
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Egon  
+Charlotte  
+Torben  
+Ulrich  
+Clausen  
+</section>
+
+# 42  
+
+<section>
+What colour is the plastic bag that Hannah uses to store Aleks' gun?  
+(3 points)
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Red, blue, and white  
+</section>
+
+# 43   
+
+<section>  
+What piece of evidence does Charlotte confiscate from the police station after Mikkel’s disappearance?  
+(3 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+The SD card from the wildlife camera that captures her husband Peter driving his car during the time of Mikkel's disappearance      
+</section>
+  
+# 44 <img style="vertical-align:middle" src="img/car.jpeg" width="500" height="350">  
+
+<section>  
+Whose car is this? (5 points)      
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Hannah's dad's, Sebastian Kruger  
+</section>
+
+# 45  
+
+<section>  
+What is Claudia’s dog's name?  
+(3 points) 
+</section>
+
+<section></section>
+
+<section>
+<h2>Answer</h2>
+Gretchen  
+</section>
+
+
+
+<!-- ________________________________________________________ slide break -->
+
+
+---  
+
+## Congratulations  
+
+<center>
+<img src="https://pbs.twimg.com/media/DowcASGX0AEyk-V?format=jpg&name=medium" width="400" height="400">
+</center>
+
+---  
+
+<center>  
+Total score is out of 100  
+Press `d` to download your written answers  
+[Return to beginning to check your answers](#6)  
+</center>  
+
+---  
+
+## Thanks for playing        
+
+<center>
+Created by     
+Matt Malishev & Nicole Malishev      
+<a style="color:#E2DCC8;" href="https://darwinanddavis.github.io/DataPortfolio/"> 
+<img style="vertical-align:middle" src="img/h.png" width="60" height="60">
+</a>
+<a style="color:#E2DCC8;" href="https://twitter.com/darwinanddavis"> 
+<img style="vertical-align:middle" src="img/t.png" width="60" height="60">
+</a>
+<a style="color:#E2DCC8;" href="https://github.com/darwinanddavis/misc/tree/gh-pages/dark"> 
+<img style="vertical-align:middle" src="img/g.png" width="60" height="60">
+</a>
+<br>
+<span style="color:#E2DCC8;">@darwinanddavis</span>
+</center>
+
+
+<!-- end body -->  
+<!-- ____________________________________________________________________________ -->

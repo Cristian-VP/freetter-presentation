@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <title></title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/reveal.js-3.3.0.1/css/reveal.css"/>
+
+
+
+<link rel="stylesheet" href="index_files/reveal.js-3.3.0.1/css/theme/night.css" id="theme">
+
+<style type="text/css">
+.reveal section img {
+  background: rgba(255, 255, 255, 0.85);
+}
+</style>
+
+  <!-- some tweaks to reveal css -->
+  <style type="text/css">
+    .reveal h1 { font-size: 2.0em; }
+    .reveal h2 { font-size: 1.5em;  }
+    .reveal h3 { font-size: 1.25em;	}
+    .reveal h4 { font-size: 1em;	}
+
+    .reveal .slides>section,
+    .reveal .slides>section>section {
+      padding: 0px 0px;
+    }
+
+
+
+    .reveal table {
+      border-width: 1px;
+      border-spacing: 2px;
+      border-style: dotted;
+      border-color: gray;
+      border-collapse: collapse;
+      font-size: 0.7em;
+    }
+
+    .reveal table th {
+      border-width: 1px;
+      padding-left: 10px;
+      padding-right: 25px;
+      font-weight: bold;
+      border-style: dotted;
+      border-color: gray;
+    }
+
+    .reveal table td {
+      border-width: 1px;
+      padding-left: 10px;
+      padding-right: 25px;
+      border-style: dotted;
+      border-color: gray;
+    }
+
+    .reveal .slide-menu-button {
+      left: 105px !important;
+    }
+
+  </style>
+
+    <style type="text/css">code{white-space: pre;}</style>
+
+    <link rel="stylesheet" href="style/styles.css"/>
+
+<!-- Printing and PDF exports -->
+<script id="paper-css" type="application/dynamic-css">
+
+/* Default Print Stylesheet Template
+   by Rob Glazebrook of CSSnewbie.com
+   Last Updated: June 4, 2008
+
+   Feel free (nay, compelled) to edit, append, and
+   manipulate this file as you see fit. */
+
+
+@media print {
+
+	/* SECTION 1: Set default width, margin, float, and
+	   background. This prevents elements from extending
+	   beyond the edge of the printed page, and prevents
+	   unnecessary background images from printing */
+	html {
+		background: #fff;
+		width: auto;
+		height: auto;
+		overflow: visible;
+	}
+	body {
+		background: #fff;
+		font-size: 20pt;
+		width: auto;
+		height: auto;
+		border: 0;
+		margin: 0 5%;
+		padding: 0;
+		overflow: visible;
+		float: none !important;
+	}
+
+	/* SECTION 2: Remove any elements not needed in print.
+	   This would include navigation, ads, sidebars, etc. */
+	.nestedarrow,
+	.controls,
+	.fork-reveal,
+	.share-reveal,
+	.state-background,
+	.reveal .progress,
+	.reveal .backgrounds {
+		display: none !important;
+	}
+
+	/* SECTION 3: Set body font face, size, and color.
+	   Consider using a serif font for readability. */
+	body, p, td, li, div {
+		font-size: 20pt!important;
+		font-family: Georgia, "Times New Roman", Times, serif !important;
+		color: #000;
+	}
+
+	/* SECTION 4: Set heading font face, sizes, and color.
+	   Differentiate your headings from your body text.
+	   Perhaps use a large sans-serif for distinction. */
+	h1,h2,h3,h4,h5,h6 {
+		color: #000!important;
+		height: auto;
+		line-height: normal;
+		font-family: Georgia, "Times New Roman", Times, serif !important;
+		text-shadow: 0 0 0 #000 !important;
+		text-align: left;
+		letter-spacing: normal;
+	}
+	/* Need to reduce the size of the fonts for printing */
+	h1 { font-size: 28pt !important;  }
+	h2 { font-size: 24pt !important; }
+	h3 { font-size: 22pt !important; }
+	h4 { font-size: 22pt !important; font-variant: small-caps; }
+	h5 { font-size: 21pt !important; }
+	h6 { font-size: 20pt !important; font-style: italic; }
+
+	/* SECTION 5: Make hyperlinks more usable.
+	   Ensure links are underlined, and consider appending
+	   the URL to the end of the link for usability. */
+	a:link,
+	a:visited {
+		color: #000 !important;
+		font-weight: bold;
+		text-decoration: underline;
+	}
+	/*
+	.reveal a:link:after,
+	.reveal a:visited:after {
+		content: " (" attr(href) ") ";
+		color: #222 !important;
+		font-size: 90%;
+	}
+	*/
+
+
+	/* SECTION 6: more reveal.js specific additions by @skypanther */
+	ul, ol, div, p {
+		visibility: visible;
+		position: static;
+		width: auto;
+		height: auto;
+		display: block;
+		overflow: visible;
+		margin: 0;
+		text-align: left !important;
+	}
+	.reveal pre,
+	.reveal table {
+		margin-left: 0;
+		margin-right: 0;
+	}
+	.reveal pre code {
+		padding: 20px;
+		border: 1px solid #ddd;
+	}
+	.reveal blockquote {
+		margin: 20px 0;
+	}
+	.reveal .slides {
+		position: static !important;
+		width: auto !important;
+		height: auto !important;
+
+		left: 0 !important;
+		top: 0 !important;
+		margin-left: 0 !important;
+		margin-top: 0 !important;
+		padding: 0 !important;
+		zoom: 1 !important;
+
+		overflow: visible !important;
+		display: block !important;
+
+		text-align: left !important;
+		-webkit-perspective: none;
+		   -moz-perspective: none;
+		    -ms-perspective: none;
+		        perspective: none;
+
+		-webkit-perspective-origin: 50% 50%;
+		   -moz-perspective-origin: 50% 50%;
+		    -ms-perspective-origin: 50% 50%;
+		        perspective-origin: 50% 50%;
+	}
+	.reveal .slides section {
+		visibility: visible !important;
+		position: static !important;
+		width: auto !important;
+		height: auto !important;
+		display: block !important;
+		overflow: visible !important;
+
+		left: 0 !important;
+		top: 0 !important;
+		margin-left: 0 !important;
+		margin-top: 0 !important;
+		padding: 60px 20px !important;
+		z-index: auto !important;
+
+		opacity: 1 !important;
+
+		page-break-after: always !important;
+
+		-webkit-transform-style: flat !important;
+		   -moz-transform-style: flat !important;
+		    -ms-transform-style: flat !important;
+		        transform-style: flat !important;
+
+		-webkit-transform: none !important;
+		   -moz-transform: none !important;
+		    -ms-transform: none !important;
+		        transform: none !important;
+
+		-webkit-transition: none !important;
+		   -moz-transition: none !important;
+		    -ms-transition: none !important;
+		        transition: none !important;
+	}
+	.reveal .slides section.stack {
+		padding: 0 !important;
+	}
+	.reveal section:last-of-type {
+		page-break-after: avoid !important;
+	}
+	.reveal section .fragment {
+		opacity: 1 !important;
+		visibility: visible !important;
+
+		-webkit-transform: none !important;
+		   -moz-transform: none !important;
+		    -ms-transform: none !important;
+		        transform: none !important;
+	}
+	.reveal section img {
+		display: block;
+		margin: 15px 0px;
+		background: rgba(255,255,255,1);
+		border: 1px solid #666;
+		box-shadow: none;
+	}
+
+	.reveal section small {
+		font-size: 0.8em;
+	}
+
+}  
+</script>
+
+
+<script id="pdf-css" type="application/dynamic-css">
+    
+/**
+ * This stylesheet is used to print reveal.js
+ * presentations to PDF.
+ *
+ * https://github.com/hakimel/reveal.js#pdf-export
+ */
+
+* {
+	-webkit-print-color-adjust: exact;
+}
+
+body {
+	margin: 0 auto !important;
+	border: 0;
+	padding: 0;
+	float: none !important;
+	overflow: visible;
+}
+
+html {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+/* Remove any elements not needed in print. */
+.nestedarrow,
+.reveal .controls,
+.reveal .progress,
+.reveal .playback,
+.reveal.overview,
+.fork-reveal,
+.share-reveal,
+.state-background {
+	display: none !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	text-shadow: 0 0 0 #000 !important;
+}
+
+.reveal pre code {
+	overflow: hidden !important;
+	font-family: Courier, 'Courier New', monospace !important;
+}
+
+ul, ol, div, p {
+	visibility: visible;
+	position: static;
+	width: auto;
+	height: auto;
+	display: block;
+	overflow: visible;
+	margin: auto;
+}
+.reveal {
+	width: auto !important;
+	height: auto !important;
+	overflow: hidden !important;
+}
+.reveal .slides {
+	position: static;
+	width: 100%;
+	height: auto;
+
+	left: auto;
+	top: auto;
+	margin: 0 !important;
+	padding: 0 !important;
+
+	overflow: visible;
+	display: block;
+
+	-webkit-perspective: none;
+	   -moz-perspective: none;
+	    -ms-perspective: none;
+	        perspective: none;
+
+	-webkit-perspective-origin: 50% 50%; /* there isn't a none/auto value but 50-50 is the default */
+	   -moz-perspective-origin: 50% 50%;
+	    -ms-perspective-origin: 50% 50%;
+	        perspective-origin: 50% 50%;
+}
+
+.reveal .slides section {
+	page-break-after: always !important;
+
+	visibility: visible !important;
+	position: relative !important;
+	display: block !important;
+	position: relative !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box !important;
+	min-height: 1px;
+
+	opacity: 1 !important;
+
+	-webkit-transform-style: flat !important;
+	   -moz-transform-style: flat !important;
+	    -ms-transform-style: flat !important;
+	        transform-style: flat !important;
+
+	-webkit-transform: none !important;
+	   -moz-transform: none !important;
+	    -ms-transform: none !important;
+	        transform: none !important;
+}
+
+.reveal section.stack {
+	margin: 0 !important;
+	padding: 0 !important;
+	page-break-after: avoid !important;
+	height: auto !important;
+	min-height: auto !important;
+}
+
+.reveal img {
+	box-shadow: none;
+}
+
+.reveal .roll {
+	overflow: visible;
+	line-height: 1em;
+}
+
+/* Slide backgrounds are placed inside of their slide when exporting to PDF */
+.reveal section .slide-background {
+	display: block !important;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: -1;
+}
+
+/* All elements should be above the slide-background */
+.reveal section>* {
+	position: relative;
+	z-index: 1;
+}
+
+/* Display slide speaker notes when 'showNotes' is enabled */
+.reveal .speaker-notes-pdf {
+	display: block;
+	width: 100%;
+	max-height: none;
+	left: auto;
+	top: auto;
+	z-index: 100;
+}
+
+/* Display slide numbers when 'slideNumber' is enabled */
+.reveal .slide-number-pdf {
+	display: block;
+	position: absolute;
+	font-size: 14px;
+}
+
+</script>
+
+
+<script>
+var style = document.createElement( 'style' );
+style.type = 'text/css';
+var style_script_id = window.location.search.match( /print-pdf/gi ) ? 'pdf-css' : 'paper-css';
+var style_script = document.getElementById(style_script_id).text;
+style.innerHTML = style_script;
+document.getElementsByTagName('head')[0].appendChild(style);
+</script>
+
+    <link href="index_files/font-awesome-5.1.0/css/all.css" rel="stylesheet" />
+    <link href="index_files/font-awesome-5.1.0/css/v4-shims.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="section" class="slide level1" data-transition="zoom">
+  <div style="margin-top: 10%;">
+    <h1 style="font-size: 3.5em; letter-spacing: 20px; color: #000000; text-align: center; margin-bottom: 0; margin-left: 10px;">FREETTER</h1>
+  </div>
+
+  <div style="margin-top: 120px; font-size: 0.5em; color: #000000; line-height: 2; list-style: none; text-align: center;">
+    <div>Proyecto Intermodular DAW</div>
+    <div>Centro: CIFP Francesc de Borja Moll</div>
+    <div>08/06/2026</div>
+  </div>
+</section>
+
+<section id="section-2" class="slide level1">
+  <h1>1</h1>
+  <section>
+    <h2>El Proyecto y su Contexto</h2>
+  </section>
+  <section>
+    <h2>Objetivo principal:<br> MVP Open Source, colaborativa y sostenible</h2>
+    <ul style="font-size: 0.8em; line-height: 2; list-style: none;">
+      <li>Gestión completa de las newsletters, incluyendo su creación, edición y publicación.</li>
+      <li>Diseño de una arquitectura monolítica modular</li>
+      <li>Despliegue a Producción</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Objetivo: Colaboración futura</h2>
+    <ul style="font-size: 0.8em; line-height: 2; list-style: none;">
+      <li><strong>Modelo Justo:</strong> Donaciones directas a creadores sin comisiones.</li>
+      <li><strong>Colaboración:</strong> 5 roles de usuario y módulo social integrado.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Justificación Académica</h2>
+    <p style="font-size: 0.75em; text-align: left;">Desarrollo integral Full-Stack cubriendo todas las capas arquitectónicas:</p>
+    <ul style="font-size: 0.7em; line-height: 2; list-style: none;">
+      <li><strong>Capa de Presentación:</strong> Interfaces SPA reactivas e inyección de estado.</li>
+      <li><strong>Capa de Aplicación y Transporte:</strong> Controladores, Middlewares y validaciones.</li>
+      <li><strong>Capa de Dominio:</strong> Lógica de negocio encapsulada por contextos.</li>
+      <li><strong>Capa de Persistencia:</strong> Base de datos relacional y consultas optimizadas.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Justificación Técnica</h2>
+    <p style="font-size: 0.75em; text-align: left;">Comparativa Arquitectónica:</p>
+    <ul style="font-size: 0.7em; line-height: 2; list-style: none;">
+      <li><i>Monolito Tradicional:</i> Alto acoplamiento, difícil de escalar lógicamente.</li>
+      <li><i>Microservicios:</i> Excesiva sobrecarga de infraestructura (overkill) para recursos limitados.</li>
+      <li><strong>Monolito Modular:</strong> Equilibrio ideal. Encapsulación lógica por dominios bajo un despliegue unificado y eficiente.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Justificación Social y Ética</h2>
+    <ul style="font-size: 0.8em; line-height: 2; list-style: none;">
+      <li>Licencia AGPLv3 para prevenir la privatización del código.</li>
+      <li>Cumplimiento estricto de GDPR y privacidad desde el diseño.</li>
+      <li>"Derecho al olvido" asegurado.</li>
+    </ul>
+  </section>
+</section>
+
+<section id="section-3" class="slide level1">
+  <h1>2</h1>
+  <section>
+    <h2>Arquitectura y Stack Tecnológico</h2>
+    <!-- 
+    Plataforma / Core
+
+PHP ^8.2: Lenguaje del servidor donde corre la aplicación.
+Laravel 12: Framework MVC que gestiona rutas, lógica y servicios.
+internachi/modular (app-modules/*)**: Organización modular por dominios.
+
+Frontend & UI
+
+React + @inertiajs/react: UI con React comunicándose con Laravel vía Inertia (sin API REST separada).
+Vite + laravel-vite-plugin: Bundler y servidor de desarrollo para assets.
+Tailwind CSS v4: Utilidades CSS para diseño rápido y responsivo.
+TipTap (@tiptap/react, ueberdosis/tiptap-php): Editor enriquecido WYSIWYG en frontend y soporte backend.
+
+Cliente HTTP / Rutas
+
+axios: Cliente HTTP para llamadas desde el frontend.
+ziggy-js: Helpers para usar rutas Laravel en JavaScript.
+Persistencia & Caché
+
+PostgreSQL 17: Base relacional principal con soporte JSONB.
+Redis (prod): Caché, sesiones y backend de colas (alta velocidad en memoria).
+Colas & Workers
+
+laravel/pail: Gestión de procesamiento en background y workers.
+Supervisor: Mantiene y reinicia procesos de queue workers en producción.
+
+Servicios de Infraestructura / Producción
+
+Nginx: Servidor web y proxy inverso que sirve assets y enruta a PHP-FPM.
+PHP-FPM (fpm): Ejecutor de procesos PHP detrás del proxy.
+Resend (correo): Proveedor externo para email transaccional.
+Certbot / Let's Encrypt: Emisión y renovación de certificados TLS/SSL.
+DigitalOcean: Droplet para hosting con configuración personalizada.
+Desarrollo & Orquestación Local
+
+Docker / Compose (.devcontainer): Contenedores para fpm, nginx, postgres, redis, cli.
+devcontainer: Configuración de entorno de desarrollo reproducible.
+Herramientas & Calidad
+
+composer, npm: Gestión de dependencias backend y frontend.
+concurrently: Ejecuta procesos dev en paralelo.
+laravel/sail: Entorno Docker para desarrollo (opcional).
+laravel/pint: Formateo de código PHP.
+phpunit: Pruebas unitarias e integración en PHP.
+    
+    -->
+  </section>
+  <section>
+    <h2>Stack Tecnológico: Core</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>PHP ^8.2:</strong> Lenguaje del servidor donde corre la aplicación.</li>
+      <li><strong>Laravel 12:</strong> Framework MVC que gestiona rutas, lógica y servicios.</li>
+      <li><strong>internachi/modular (app-modules/*):</strong> Organización modular por dominios.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Frontend & UI</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>React + @inertiajs/react:</strong> UI con React comunicándose con Laravel vía Inertia (sin API REST separada).</li>
+      <li><strong>Tailwind CSS v4:</strong> Utilidades CSS para diseño rápido y responsivo.</li>
+      <li><strong>TipTap (@tiptap/react, ueberdosis/tiptap-php):</strong> Editor enriquecido WYSIWYG en frontend y soporte backend.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Cliente HTTP / Rutas</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>axios (Inertia back):</strong> Cliente HTTP para llamadas desde el frontend.</li>
+      <li><strong>ziggy-js:</strong> Helpers para usar rutas Laravel en JavaScript. route('name')</li>
+    </ul><br>
+    <h2>Persistencia & Caché</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>PostgreSQL 17:</strong> Base relacional principal con soporte JSONB.</li>
+      <li><strong>Redis (prod):</strong> Caché, sesiones y backend de colas (alta velocidad en memoria).</li>
+    </ul> 
+  </section>
+
+  <section>
+    <br><br>
+    <h2>Servicios de Infraestructura / Producción</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>Nginx:</strong> Servidor web y proxy inverso que sirve assets y enruta a PHP-FPM.</li>
+      <li><strong>PHP-FPM (fpm):</strong> Ejecutor de procesos PHP detrás del proxy.</li>
+      <li><strong>Resend (correo):</strong> Proveedor externo para email transaccional.</li>
+      <li><strong>Certbot / Let's Encrypt (Certificados TLS/SSL):</strong> Emisión y renovación de certificados TLS/SSL.</li>
+      <li><strong>DigitalOcean (Hosting):</strong> Droplet para hosting con configuración personalizada.</li>
+    </ul>
+  </section>
+  <section>
+    <br><br>
+    <h2>Monolito Modular (Capas)</h2>
+    <div style="font-size: 0.8em; text-align: center; margin-top: 30px;">
+      <div style="background: rgba(0,0,0,0.05); padding: 10px; margin-bottom: 10px; border: 1px solid #000000; border-radius: 4px;">
+        <strong>Capa de Servicio / Aplicación</strong><br>
+        <span style="font-size: 0.8em;">Inertia.js / Rutas Globales / Interfaz de Usuario</span>
+      </div>
+      <div style="font-size: 1.5em; margin: -5px 0; color: #000000;">↓</div>
+      <div style="background: rgba(0,0,0,0.05); padding: 10px; margin-bottom: 10px; border: 1px solid #000000; border-radius: 4px; display: flex; flex-direction: column;">
+        <strong>Capa Modular (Bounded Contexts)</strong>
+        <span style="font-size: 0.7em; margin-top: 5px;">Identity | Publishing | Audience | Community | Delivery | Activity</span>
+      </div>
+      <div style="font-size: 1.5em; margin: -5px 0; color: #000000;">↓</div>
+      <div style="background: rgba(0,0,0,0.05); padding: 10px; border: 1px solid #000000; border-radius: 4px;">
+        <strong>Capa de Base de Datos</strong><br>
+        <span style="font-size: 0.8em;">PostgreSQL 17 (Única base compartida)</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div style="  height: 100%;">
+      <div style=" display: inline-block; text-align: left; flex: 1; margin-right: 10px;">
+        <img src="laraver-classic-estrucutre.png" style="max-height: 500px; width: 100%; object-fit: contain; border-radius: 8px;">
+        <p style="font-size: 0.6em; color: #000000; margin-top: 10px;">Default structure</p>
+      </div>
+      <div style=" display: inline-block;text-align: left; flex: 1; margin-left: 10px;">
+        <img src="modular_strucutre.png" style="max-height: 500px; width: 100%; object-fit: contain; border-radius: 8px;">
+        <p style="font-size: 0.6em; color: #000000; margin-top: 10px;">Modular structure <strong>internachi/modular </strong></p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <br><br><br>
+    <h2>Modelo de Datos</h2>
+    <ul style="font-size: 0.6em; line-height: 2;  list-style-type: none;">
+      <li><strong>Identity:</strong> Gestor de todo el acceso (users, workspaces, memberships, invitations).</li><br>
+      <li><strong>Publishing:</strong> Gestor de contenido (posts, post_versions, media, post_media, tags, post_tag)</li><br>
+      <li><strong>Audience:</strong> Suscriptores e histórico (subscribers, import_jobs).</li><br>
+      <li><strong>Community:</strong> El módulo social. (comments, likes, followers)</li><br>
+      <li><strong>Delivery:</strong> Campañas de envío y control de rebotes.</li><br>
+      <li><strong>Activity:</strong> Auditoría inmutable (logs, streams, alerts).</li><br>
+    </ul>
+  </section>
+</section>
+
+<section id="section-4" class="slide level1">
+  <h1>3</h1>
+  <section>
+    <h2>Producto y Experiencia</h2>
+  </section>
+  <section>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px;">
+      <img src="Captura desde 2026-06-06 15-14-04-front.png" alt="Mockup Desktop" style="max-height: 420px; max-width: 60%; object-fit: contain; border-radius: 8px;" />
+      <img src="Screen Shot 2026-06-06 at 15.14.58-portrait.png" alt="Mockup Mobile" style="max-height: 420px; max-width: 35%; object-fit: contain; border-radius: 8px;" />
+    </div>
+  </section>
+  <section>
+    <h2>Editor Headless (TipTap)</h2>
+    <ul style="font-size: 0.7em; line-height: 2; list-style: none;">
+      <li><strong>Filosofía Agnóstica:</strong> Sin estilos predefinidos. Integración nativa con el ecosistema de componentes Radix UI + Tailwind v4.</li>
+      <li><strong>Motor ProseMirror:</strong> Estructura en <i>árbol de documento</i> que garantiza un control posicional estricto.</li>
+      <li><strong>Seguridad Integral:</strong> Guardado de contenido en JSONB y conversión a HTML en el backend para prevenir ataques XSS.</li>
+      <li><strong>Customización:</strong> Desarrollo de menús flotantes dinámicos y herramientas de bloque nativas.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Ecosistema Social (Community)</h2>
+    <p style="font-size: 0.7em; text-align: left;">Engagement orgánico estructurado en interacciones de valor:</p>
+    <ul style="font-size: 0.7em; line-height: 2; list-style: none;">
+      <li><strong>Comments:</strong> Respuestas anidadas (<i>threading</i>) controladas por roles.</li>
+      <li><strong>Likes & Follows:</strong> Integridad referencial fuerte (sin duplicados) avalada por la Base de Datos.</li>
+      <li><strong>Reposts:</strong> Distribución del contenido sin depender de algoritmos promocionales.</li>
+      <li><strong>Moderación:</strong> Bookmarks para listas de lectura personal, Mutes, Blocks y Reportes para una comunidad segura.</li>
+    </ul>
+  </section>
+</section>
+
+<section id="section-5" class="slide level1">
+  <h1>4</h1>
+  <section>
+    <h2>Ingeniería y Operaciones</h2>
+  </section>
+  <section>
+    <h2>Procesamiento y Rendimiento</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>Importación CSV:</strong> Ingesta masiva procesada asíncronamente con detección inteligente de duplicados.</li>
+      <li><strong>Envíos Controlados:</strong> Procesamiento en <i>chunks</i> (lotes) y throttling (60 correos/min) para estabilizar memoria y límites API.</li>
+      <li><strong>Job Queues (Redis):</strong> Delegación inmediata de la carga de trabajo pesada fuera del ciclo de vida web.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Seguridad y Privacidad (GDPR)</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>Magic Links Hardened:</strong> Enlaces de un solo uso, con rate limiting en base de datos independiente y hashes <i>sha256</i>.</li>
+      <li><strong>Trazabilidad Legal:</strong> Borrado lógico (<i>soft deletes</i>) para asegurar el derecho al olvido respetando la integridad de logs.</li>
+      <li><strong>Activity Log:</strong> Bitácora centralizada inmutable que registra todos los eventos de dominio del ecosistema.</li>
+    </ul>
+  </section>
+  <section>
+    <br><br>
+    <h2>Despliegue en Producción</h2>
+    <div style="display: flex; align-items: flex-start; gap: 30px; margin-top: 10px;">
+      <ul style="font-size: 0.65em; line-height: 2; list-style: none; flex: 1;">
+        <li><strong>Servidor:</strong> DigitalOcean Droplet — 1 vCPU · 2GB RAM · 70GB</li>
+        <li><strong>Stack:</strong> Nginx + PHP 8.4-FPM + PostgreSQL 17 + Redis 7</li>
+        <li><strong>SSL:</strong> Certbot / Let's Encrypt · Dominio <em>freetter.app</em></li>
+        <li><strong>deploy.sh:</strong> git pull → composer → npm build → migrate</li>
+        <li><strong>backup.sh:</strong> pg_dump diario a las 3:00 AM</li>
+        <li><strong>Monitorización:</strong> UptimeRobot + Sentry</li>
+      </ul>
+      <div style="flex: 1; text-align: center;">
+        <img src="droplet view.png" style="max-height: 400px; width: 100%; object-fit: contain; border-radius: 6px;">
+      </div>
+    </div>
+  </section>
+</section>
+
+<section id="section-6" class="slide level1">
+  <h1>5</h1>
+  <section>
+    <h2>Mejoras y Próximas Versiones</h2>
+  </section>
+  <section>
+    <h2>Funcionalidades Futuras</h2>
+    <ul style="font-size: 0.75em; line-height: 2; list-style: none;">
+      <li><strong>Versión 1.1:</strong> Interfaz completada para Community, Bookmarks enriquecidos y funciones de Reports y Blocks.</li>
+      <li><strong>Versión 1.2:</strong> Implementación total de donaciones, Explorer público avanzado y notificaciones en tiempo real.</li>
+      <li><strong>Versión 2.0:</strong> Múltiples workspaces, comentarios colaborativos en borradores.</li>
+    </ul>
+  </section>
+</section>
+
+<section id="section-7" class="slide level1">
+  <h1>6</h1>
+  <section>
+    <h2>Demo / Q&A</h2>
+  </section>
+</section>
+    </div>
+  </div>
+
+  <script src="index_files/reveal.js-3.3.0.1/lib/js/head.min.js"></script>
+  <script src="index_files/reveal.js-3.3.0.1/js/reveal.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://github.com/hakimel/reveal.js#configuration
+      Reveal.initialize({
+        // Push each slide change to the browser history
+        history: true,
+        // Vertical centering of slides
+        center: true,
+        // Transition style
+        transition: 'zoom', // none/fade/slide/convex/concave/zoom
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'default', // none/fade/slide/convex/concave/zoom
+
+        menu: {
+          custom: false,
+          themes: false,
+          transitions: false
+        },
+
+
+
+        chalkboard: {
+        },
+
+        keyboard: {
+          67: function() { RevealChalkboard.toggleNotesCanvas() },    // toggle notes canvas when 'c' is pressed
+          66: function() { RevealChalkboard.toggleChalkboard() }, // toggle chalkboard when 'b' is pressed
+          46: function() { RevealChalkboard.clear() },    // clear chalkboard when 'DEL' is pressed
+           8: function() { RevealChalkboard.reset() },    // reset chalkboard data on current slide when 'BACKSPACE' is pressed
+          68: function() { RevealChalkboard.download() }, // downlad recorded chalkboard drawing when 'd' is pressed
+        },
+
+        // Optional reveal.js plugins
+        dependencies: [
+          { src: 'index_files/reveal.js-3.3.0.1/plugin/chalkboard/chalkboard.js', async: true },
+          { src: 'index_files/reveal.js-3.3.0.1/plugin/menu/menu.js', async: true },
+        ]
+      });
+    </script>
+  <!-- dynamically load mathjax for compatibility with self-contained -->
+  <script>
+    (function () {
+      var script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src  = "index_files/mathjax-local/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+      document.getElementsByTagName("head")[0].appendChild(script);
+    })();
+  </script>
+
+<script>
+  (function() {
+    if (window.jQuery) {
+      Reveal.addEventListener( 'slidechanged', function(event) {  
+        window.jQuery(event.previousSlide).trigger('hidden');
+        window.jQuery(event.currentSlide).trigger('shown');
+      });
+    }
+  })();
+</script>
+
+
+  </body>
+</html>

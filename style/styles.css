@@ -1,0 +1,133 @@
+<link href="https://fonts.googleapis.com/css2?family=Nixie+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@100;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+/*chalkboard plugin*/
+<script src="plugin/chalkboard/plugin.js"></script>
+<script>
+    Reveal.initialize({
+        // ...
+        plugins: [ RevealChalkboard ],
+        // ...
+    });
+</script>
+
+<script>
+  Reveal.configure({ showNotes: true });
+</script>
+
+.reveal section {
+  text-align: left;
+  margin-top: 2.8em;
+}
+
+.reveal {
+  color: #000000;
+  font-family: 'Noto Sans HK', sans-serif;
+  background-color: #f7f4ed;
+}
+
+.reveal .slide-background {
+  background: #f7f4ed;
+}
+
+.reveal .slide-background.present {
+  background: #f7f4ed;
+}
+
+.reveal .title {
+  font-size: 700%;
+  text-align: center;
+  color: #000000;
+  letter-spacing: 50px;
+  line-height: 2;
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: -1em;
+}
+
+.reveal .small {
+  font-size: 50%;
+}
+
+.reveal .answer {
+  position: absolute;
+  height: 5px;
+}
+
+/* Número grande de sección */
+.reveal h1 {
+  text-align: left;
+  font-size: 7em;
+  color: #c8c2b0;
+  font-family: 'Noto Sans HK', sans-serif;
+  margin-bottom: 0.5em;
+}
+
+/* Título de subsección */
+.reveal h2 {
+  color: #000000;
+  text-align: center;
+  font-family: 'Noto Sans HK', sans-serif;
+}
+
+.reveal h3,
+.reveal h4 {
+  color: #000000;
+  text-align: center;
+}
+
+.reveal h5 {
+  font-size: 1em;
+  color: #000000;
+}
+
+.reveal p {
+  text-align: left;
+  color: #000000;
+}
+
+.reveal ul,
+.reveal li {
+  color: #000000;
+}
+
+.reveal strong {
+  color: #000000;
+}
+
+.reveal hr {
+  width: 25%;
+  text-align: center;
+  border-color: #000000;
+}
+
+.imgincrement {
+  color: #000000;
+}
+
+.reveal section img {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.reveal .intro {
+  background-position: center;
+  background-size: 10%;
+}
+
+/* Esquema de capas (bordes adapatados al tema claro) */
+.reveal .slide-background-content {
+  background: #f7f4ed;
+}
+
+/* Controles de navegación */
+.reveal .controls {
+  color: #000000;
+}
+
+/* Barra de progreso */
+.reveal .progress span {
+  background: #000000;
+}
